@@ -1,0 +1,211 @@
+/* =========================================
+   ECOSAATHI - PLACEHOLDER & AUTH SHELLS
+   Page-prefixed classes for Stage 6.1
+========================================= */
+
+.eco-placeholder-section {
+    position: relative;
+    min-height: calc(100vh - var(--navbar-height) - 220px);
+    padding: clamp(4rem, 8vw, 6.5rem) 1.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        160deg,
+        var(--color-cream) 0%,
+        var(--color-soft-green) 60%,
+        var(--color-warm-white) 100%
+    );
+
+    overflow: hidden;
+}
+
+.eco-placeholder-leaves {
+    z-index: 0;
+}
+
+.eco-placeholder-card {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 660px;
+    padding: clamp(2rem, 5vw, 3.25rem);
+    border-radius: var(--radius-xl);
+
+    background: rgba(250, 250, 245, 0.92);
+    border: 1px solid rgba(49, 92, 59, 0.14);
+    box-shadow: var(--shadow-card);
+
+    text-align: center;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.eco-placeholder-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+
+    padding: 0.4rem 0.95rem;
+    margin-bottom: 1.25rem;
+    border-radius: var(--radius-pill);
+
+    background: var(--color-soft-green);
+    border: 1px solid rgba(49, 92, 59, 0.14);
+    color: var(--color-forest);
+
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.eco-placeholder-card h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--color-forest);
+    margin-bottom: 1rem;
+}
+
+.eco-placeholder-card p {
+    font-size: var(--text-base);
+    line-height: 1.75;
+    color: var(--color-text-secondary);
+    max-width: 520px;
+    margin: 0 auto 2rem;
+}
+
+.eco-placeholder-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+.eco-placeholder-btn-primary,
+.eco-placeholder-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    padding: 0.8rem 1.45rem;
+    border-radius: var(--radius-pill);
+
+    font-size: var(--text-sm);
+    font-weight: 600;
+    transition:
+        background var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.eco-placeholder-btn-primary {
+    background-color: var(--color-forest);
+    color: var(--color-warm-white);
+    border: 1px solid var(--color-forest);
+}
+
+.eco-placeholder-btn-primary:hover {
+    background-color: var(--color-forest-deep);
+    transform: translateY(-2px);
+}
+
+.eco-placeholder-btn-secondary {
+    background-color: var(--color-cream);
+    color: var(--color-forest);
+    border: 1px solid rgba(49, 92, 59, 0.24);
+}
+
+.eco-placeholder-btn-secondary:hover {
+    background-color: var(--color-soft-green);
+    transform: translateY(-2px);
+}
+
+/* Auth Placeholder Card */
+
+.eco-auth-card {
+    width: 100%;
+    max-width: 460px;
+    padding: clamp(2rem, 5vw, 2.75rem);
+    border-radius: var(--radius-xl);
+
+    background: rgba(250, 250, 245, 0.95);
+    border: 1px solid rgba(49, 92, 59, 0.14);
+    box-shadow: var(--shadow-floating);
+
+    text-align: center;
+}
+
+.eco-auth-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 1.25rem;
+
+    border-radius: var(--radius-md);
+    background: var(--color-soft-green);
+    color: var(--color-forest);
+}
+
+.eco-auth-card h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.65rem, 3.5vw, 2.15rem);
+    font-weight: 800;
+    color: var(--color-forest);
+    margin-bottom: 0.75rem;
+}
+
+.eco-auth-card p {
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    margin-bottom: 1.75rem;
+}
+
+.eco-auth-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.eco-auth-actions .eco-placeholder-btn-primary,
+.eco-auth-actions .eco-placeholder-btn-secondary {
+    width: 100%;
+}
+
+@media (max-width: 480px) {
+
+    .eco-placeholder-actions {
+        flex-direction: column;
+    }
+
+    .eco-placeholder-btn-primary,
+    .eco-placeholder-btn-secondary {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .eco-placeholder-btn-primary,
+    .eco-placeholder-btn-secondary {
+        transition: none;
+    }
+
+    .eco-placeholder-btn-primary:hover,
+    .eco-placeholder-btn-secondary:hover {
+        transform: none;
+    }
+}
+

@@ -1,0 +1,54 @@
+/* =========================================
+   ECOSAATHI - FLOATING BOTANICAL LEAVES
+   Subtle, GPU-composited ambient motion
+========================================= */
+
+.floating-leaves {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.floating-leaves--light {
+    color: rgba(216, 232, 200, 0.22);
+}
+
+.floating-leaves--dark {
+    color: rgba(49, 92, 59, 0.14);
+}
+
+.floating-leaf {
+    position: absolute;
+    opacity: 0.85;
+    will-change: transform, opacity;
+    transform: rotate(var(--leaf-rotate, 0deg));
+    animation: ecoLeafDrift var(--leaf-duration, 12s) ease-in-out var(--leaf-delay, 0s) infinite;
+}
+
+@keyframes ecoLeafDrift {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(var(--leaf-rotate, 0deg));
+        opacity: 0.72;
+    }
+
+    50% {
+        transform: translate3d(10px, -14px, 0) rotate(calc(var(--leaf-rotate, 0deg) + 10deg));
+        opacity: 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .floating-leaf:nth-child(n+4) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-leaf {
+        animation: none;
+        will-change: auto;
+    }
+}
+

@@ -1,0 +1,555 @@
+/* =========================================
+   ECOSAATHI - HERO SECTION
+   Phase 1 | Track A | Stage A2
+   Nature Inspired Design
+========================================= */
+
+/* ==============================
+   HERO SECTION
+================================ */
+
+.hero {
+    position: relative;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3rem;
+
+    width: 100%;
+    min-height: 650px;
+
+    padding: 5rem max(3rem, calc((100% - var(--container-width)) / 2));
+
+    background-color: var(--color-forest-dark);
+    overflow: hidden;
+}
+
+/* PARALLAX BACKGROUND LAYER */
+
+.hero-bg {
+    position: absolute;
+    inset: -8% 0;
+    z-index: 0;
+
+    background-image: url('/images/GreenForest.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    will-change: transform;
+}
+
+/* CINEMATIC DARK GREEN OVERLAY */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        rgba(13, 39, 27, 0.82) 0%,
+        rgba(20, 52, 35, 0.58) 55%,
+        rgba(13, 39, 27, 0.38) 100%
+    );
+}
+
+.hero-leaves {
+    z-index: 1;
+}
+
+/* ==============================
+   HERO CONTENT
+================================ */
+
+.hero-content {
+    flex: 1;
+    min-width: 0;
+    max-width: 550px;
+    padding-right: 1rem;
+
+    position: relative;
+    z-index: 2;
+}
+
+/* ==============================
+   HERO LABEL
+================================ */
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #e5f2d5;
+
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    padding: 9px 17px;
+    border-radius: var(--radius-pill);
+
+    font-size: var(--text-sm);
+    font-weight: 600;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* ==============================
+   HERO HEADING
+================================ */
+
+.hero h1 {
+    font-family: var(--font-heading);
+
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 800;
+
+    line-height: 1.12;
+    letter-spacing: -2px;
+
+    color: var(--color-white);
+
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--color-leaf-highlight);
+}
+
+/* ==============================
+   HERO DESCRIPTION
+================================ */
+
+.hero-description {
+    max-width: 500px;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    font-size: var(--text-lg);
+    line-height: 1.8;
+
+    margin-bottom: 2rem;
+}
+
+/* HERO TAGLINE */
+
+.hero-description .hero-tagline {
+    display: block;
+
+    color: #f0f5e8;
+
+    font-size: 1.3rem;
+    font-weight: 700;
+
+    line-height: 1.6;
+    letter-spacing: -0.3px;
+}
+
+/* SUPPORTING TEXT */
+
+.hero-description .hero-supporting-text {
+    display: block;
+
+    margin-top: 1rem;
+
+    color: rgba(255, 255, 255, 0.86);
+
+    font-size: var(--text-lg);
+    font-weight: 400;
+
+    line-height: 1.8;
+}
+
+/* ==============================
+   HERO ACTIONS
+================================ */
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* PRIMARY BUTTON */
+
+.hero-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background: #d5e9b4;
+    color: var(--color-forest);
+
+    padding: 15px 27px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+
+    font-weight: 700;
+    text-decoration: none;
+
+    transition:
+        transform var(--transition-normal),
+        background var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.hero-primary:hover {
+    background: #e5f2d2;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+}
+
+/* SECONDARY BUTTON */
+
+.hero-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--color-white);
+
+    padding: 15px 27px;
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: var(--radius-pill);
+
+    background: rgba(255, 255, 255, 0.08);
+
+    font-weight: 600;
+    text-decoration: none;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    transition:
+        transform var(--transition-normal),
+        background var(--transition-normal),
+        border-color var(--transition-normal);
+}
+
+.hero-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+
+    transform: translateY(-3px);
+
+    border-color: var(--color-white);
+}
+
+/* ==============================
+   HERO NOTE
+================================ */
+
+.hero-note {
+    margin-top: 1.5rem;
+
+    color: rgba(255, 255, 255, 0.78);
+
+    font-size: var(--text-sm);
+    font-weight: 500;
+}
+
+/* ==============================
+   HERO VISUAL
+================================ */
+
+.hero-visual-parallax {
+    flex: 1;
+    min-width: 0;
+    max-width: 550px;
+
+    position: relative;
+    z-index: 2;
+}
+
+.hero-visual {
+    width: 100%;
+    min-height: 450px;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ==============================
+   ROBOT PLACEHOLDERS
+================================ */
+
+.robot-placeholder {
+    position: absolute;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 180px;
+    height: 200px;
+
+    border-radius: 40px;
+
+    background: rgba(250, 250, 245, 0.92);
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.16),
+        0 5px 15px rgba(0, 0, 0, 0.06);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    animation: float 4s ease-in-out infinite;
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.robot-placeholder span {
+    font-size: 4rem;
+}
+
+.robot-placeholder p {
+    color: var(--color-forest);
+
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+.robot-one {
+    left: 12%;
+    top: 15%;
+}
+
+.robot-two {
+    right: 8%;
+    bottom: 12%;
+
+    background: rgba(244, 246, 233, 0.94);
+
+    animation-delay: 1s;
+}
+
+/* ==============================
+   FLOATING ANIMATION
+================================ */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* ==============================
+   DECORATIVE ORBITS
+================================ */
+
+.hero-orbit {
+    position: absolute;
+
+    border: 1px solid rgba(225, 241, 195, 0.30);
+
+    border-radius: 50%;
+}
+
+.orbit-one {
+    width: 350px;
+    height: 350px;
+}
+
+.orbit-two {
+    width: 450px;
+    height: 450px;
+}
+
+/* ==============================
+   TABLET RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+
+    .hero {
+        gap: 1rem;
+        padding: 4rem 2rem;
+        min-height: 600px;
+    }
+
+    .hero-bg {
+        background-position: center;
+    }
+
+    .hero-content {
+        max-width: 50%;
+    }
+
+    .hero-visual-parallax {
+        max-width: 50%;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.8rem, 5vw, 3.8rem);
+    }
+
+    .robot-placeholder {
+        width: 140px;
+        height: 160px;
+    }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+
+        padding: 4rem 1.5rem;
+
+        gap: 2rem;
+
+        min-height: auto;
+    }
+
+    .hero-bg {
+        inset: -4% 0;
+        background-position: center;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(
+            rgba(13, 39, 27, 0.78),
+            rgba(20, 52, 35, 0.70)
+        );
+    }
+
+    .hero-content {
+        max-width: 100%;
+        padding-right: 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.3rem, 7vw, 3.5rem);
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        margin-inline: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-visual-parallax {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .hero-visual {
+        min-height: 350px;
+    }
+
+    .robot-placeholder {
+        width: 130px;
+        height: 150px;
+    }
+
+    .robot-placeholder span {
+        font-size: 3rem;
+    }
+
+    .orbit-one {
+        width: 260px;
+        height: 260px;
+    }
+
+    .orbit-two {
+        width: 320px;
+        height: 320px;
+    }
+}
+
+/* ==============================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 480px) {
+
+    .hero {
+        padding: 3.5rem 1rem;
+    }
+
+    .hero-label {
+        font-size: var(--text-xs);
+    }
+
+    .hero h1 {
+        font-size: 2.3rem;
+    }
+
+    .hero-description .hero-tagline {
+        font-size: 1.15rem;
+    }
+
+    .hero-description .hero-supporting-text {
+        font-size: var(--text-sm);
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-primary,
+    .hero-secondary {
+        width: 100%;
+    }
+
+    .hero-visual {
+        min-height: 300px;
+    }
+
+    .robot-placeholder {
+        width: 115px;
+        height: 135px;
+    }
+}
+
+/* ==============================
+   REDUCED MOTION ACCESSIBILITY
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-bg {
+        inset: 0;
+        will-change: auto;
+    }
+
+    .robot-placeholder {
+        animation: none;
+        transition: none;
+    }
+
+    .hero-primary,
+    .hero-secondary {
+        transition: none;
+    }
+}

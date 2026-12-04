@@ -1,0 +1,117 @@
+/* =========================================
+   ECOSAATHI - FOOTER
+   Nature Inspired Multi-Page Footer
+========================================= */
+
+.eco-footer {
+    width: 100%;
+    background-color: var(--color-forest-dark);
+    color: var(--color-cream);
+    border-top: 1px solid rgba(197, 223, 138, 0.16);
+    padding: 4rem max(1.5rem, calc((100% - var(--container-width)) / 2)) 2rem;
+}
+
+.eco-footer-inner {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 2.5rem;
+    padding-bottom: 2.75rem;
+    border-bottom: 1px solid rgba(244, 246, 233, 0.12);
+}
+
+.eco-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--color-warm-white);
+    margin-bottom: 1rem;
+}
+
+.eco-footer-logo-icon {
+    color: var(--color-leaf-highlight);
+}
+
+.eco-footer-brand p {
+    max-width: 360px;
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    color: rgba(244, 246, 233, 0.78);
+}
+
+.eco-footer-col h3 {
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--color-leaf-highlight);
+    margin-bottom: 1rem;
+}
+
+.eco-footer-col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.eco-footer-col a {
+    display: inline-block;
+    font-size: var(--text-sm);
+    color: rgba(244, 246, 233, 0.84);
+    transition:
+        color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.eco-footer-col a:hover {
+    color: var(--color-leaf-highlight);
+    transform: translateX(3px);
+}
+
+.eco-footer-bottom {
+    padding-top: 1.5rem;
+    text-align: center;
+    font-size: var(--text-xs);
+    color: rgba(244, 246, 233, 0.65);
+}
+
+@media (max-width: 900px) {
+
+    .eco-footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    .eco-footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .eco-footer {
+        padding: 3rem 1.25rem 1.75rem;
+    }
+
+    .eco-footer-inner {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .eco-footer-col a {
+        transition: none;
+    }
+
+    .eco-footer-col a:hover {
+        transform: none;
+    }
+}
+
