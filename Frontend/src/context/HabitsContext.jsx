@@ -15,7 +15,10 @@ const VALID_HABIT_IDS = new Set([
 
 const getTodayKey = () => {
   const date = new Date();
-  return ${date.getFullYear()}--;
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + d;
 };
 
 const readHabitStore = () => {
