@@ -4,6 +4,7 @@ import AuthLayout from '../layouts/AuthLayout';
 import Home from '../pages/Home';
 import ExploreNature from '../pages/ExploreNature';
 import DailyHabits from '../pages/DailyHabits';
+import Dashboard from '../pages/Dashboard';
 import Community from '../pages/Community';
 import Rewards from '../pages/Rewards';
 import Features from '../pages/Features';
@@ -13,6 +14,7 @@ import Login from '../pages/Login';
 import Register from '../pages/Register';
 import NotFound from '../pages/NotFound';
 
+
 const AppRoutes = () => {
   return (
     <Routes>
@@ -20,6 +22,7 @@ const AppRoutes = () => {
         <Route path="/" element={<Home />} />
         <Route path="/explore-nature" element={<ExploreNature />} />
         <Route path="/daily-habits" element={<DailyHabits />} />
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/community" element={<Community />} />
         <Route path="/rewards" element={<Rewards />} />
         <Route path="/features" element={<Features />} />
