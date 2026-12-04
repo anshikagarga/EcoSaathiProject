@@ -1,406 +1,201 @@
-# 🌱 EcoSaathi
-### Segregate Better. Waste Less. Build a Cleaner India.
+# 🌱 EcoSaathi – Project Development Roadmap
 
-EcoSaathi is a proposed Indian social-impact technology platform focused on improving waste segregation awareness, coordinating waste collection activities, and supporting better waste-management practices in residential communities.
+## 1. Project Overview
 
-Our goal is to explore how technology can make waste-management processes more organised, accessible, and transparent by connecting residents, society administrators, and waste-collection teams through a single digital platform.
+EcoSaathi is a sustainability-focused web platform designed to encourage environmentally responsible habits and promote awareness about nature and sustainable living.
 
-> **Project Status:** Under Development  
-> **Project Type:** Social Impact Technology / Startup Concept  
-> **Initial Target:** Residential Societies in India
+The platform aims to help users track their daily eco-friendly activities, earn Green Points, monitor their environmental impact, explore nature-related content, and participate in sustainability initiatives.
 
----
+## 2. Development Status
 
-## 📌 Table of Contents
+**Current Development Stage:** Stage 6.2 – Daily Habits & Rewards Integration
 
-- About the Project
-- Problem Statement
-- Our Vision
-- Objectives
-- Target Users
-- Key Features
-- MVP Scope
-- Technology Stack
-- System Architecture
-- Project Structure
-- Getting Started
-- Development Workflow
-- Future Scope
-- Security and Privacy
-- Team
-- Project Status
-- Contributing
+**Development Approach:** Frontend development, state management, backend integration, testing, and deployment through structured development stages.
+
+## 3. Completed Development Stages
+
+| Stage | Description | Status |
+|---|---|---|
+| Stage 0 | Product Planning & Foundation | Completed |
+| Stage 1 | UI/UX Design & Planning | Completed |
+| Stage 2 | Project Setup & Architecture | Completed |
+| Stage 3 | Main Website Development | Completed |
+| Stage 4 | Multi-page Website Foundation | Completed |
+| Stage 5 | Nature & Sustainability Experience | Completed |
+| Stage 6.0 | Architecture Audit | Completed |
+| Stage 6.1 | Multi-page Foundation | Completed |
+
+*Individual feature-level completion should be verified before marking the corresponding stage fully complete.*
 
 ---
 
-## 📖 About the Project
+## 4. Remaining Development Roadmap
 
-Waste management is an important environmental and operational challenge in many communities. Residents, society management teams, and waste-collection workers may face difficulties with segregation awareness, collection coordination, communication, and maintaining records.
+### Stage 6 – Daily Habits & Gamification
 
-EcoSaathi aims to explore these challenges through a technology-driven platform.
+**Overall Goal:** Build an integrated habit-tracking and reward system that encourages users to adopt sustainable daily practices.
 
-The initial version will focus on a small number of practical features that can be tested within one residential society before considering wider adoption.
+#### Stage 6.2 – Daily Habits & Rewards Integration
 
-EcoSaathi is being developed as both a learning initiative and a potential startup product. Its proposed features and business model will be refined through user research and pilot testing.
+- [ ] 6.2.1 Inspect existing Daily Habits data structure.
+- [ ] 6.2.2 Implement shared Habits Context and state management.
+- [ ] 6.2.3 Implement Green Points calculation.
+- [ ] 6.2.4 Develop Rewards Dashboard.
+- [ ] 6.2.5 Implement achievements and milestones.
+- [ ] 6.2.6 Test data synchronization between Daily Habits and Rewards.
 
-## ❗ Problem Statement
+**Important Implementation Requirements:**
+- Preserve existing `ecosathi_daily_habits` localStorage data.
+- Maintain backward compatibility with the existing habit tracker.
+- Avoid duplicate state and inconsistent point calculations.
+- Ensure reward progress updates when habits are completed.
 
-The project aims to investigate challenges such as:
+#### Stage 6.3 – Habit Tracking Enhancement
 
-- Limited awareness about proper waste segregation.
-- Confusion regarding different waste categories.
-- Difficulty accessing waste-collection schedules.
-- Lack of a structured way to report missed collections.
-- Communication gaps between residents and society management.
-- Limited digital records of collection and waste handover activities.
+- [ ] Daily habit completion tracking.
+- [ ] Habit streak management.
+- [ ] Daily and weekly progress summaries.
+- [ ] Habit completion history.
+- [ ] Persistent habit data storage.
+- [ ] Habit progress synchronization.
 
-These are initial problem hypotheses that we intend to validate through research and conversations with stakeholders.
+#### Stage 6.4 – Gamification System
 
-## 🎯 Our Vision
+- [ ] User levels and XP system.
+- [ ] Achievement badges.
+- [ ] Milestone celebrations.
+- [ ] Reward progression.
+- [ ] User engagement improvements.
 
-To encourage responsible waste-management practices by making waste segregation awareness, collection coordination, and operational information more accessible through technology.
+#### Stage 6.5 – Environmental Impact Tracking
 
-## 🚀 Objectives
-
-1. Promote awareness of proper waste segregation.
-2. Provide accessible waste-collection information.
-3. Enable residents to report collection-related issues.
-4. Help society administrators manage and track reported issues.
-5. Support organised digital records of waste collection activities.
-6. Explore transparent waste-handover documentation.
-7. Build a scalable foundation for future waste-management solutions.
-
----
-
-## 👥 Target Users
-
-### 1. Residents
-- Access waste-segregation information.
-- View collection schedules.
-- Submit collection-related complaints.
-- Track submitted issue status.
-
-### 2. Society Administrators
-- Manage collection schedules.
-- View resident reports.
-- Update issue statuses.
-- Maintain operational records.
-
-### 3. Waste Collection Teams
-- Access assigned collection information, if included in the pilot.
-- Update collection activity.
-- Report operational issues.
+- [ ] CO₂ savings estimation.
+- [ ] Water savings estimation.
+- [ ] Plastic reduction tracking.
+- [ ] Environmental impact dashboard.
+- [ ] Personal sustainability statistics.
 
 ---
 
-## ✨ Key Features
+### Stage 7 – User Profile & Personalization
 
-### MVP Features
+**Goal:** Provide users with a personalized sustainability experience.
 
-| Feature | Description |
+- [ ] User profile page.
+- [ ] Profile information management.
+- [ ] Personal sustainability goals.
+- [ ] User activity statistics.
+- [ ] Completed habits history.
+- [ ] Achievement collection.
+- [ ] Personalized recommendations.
+- [ ] User preferences management.
+
+### Stage 8 – Backend & Database Integration
+
+**Goal:** Integrate persistent backend services and database functionality.
+
+- [ ] Review existing backend architecture.
+- [ ] Design and implement database schemas.
+- [ ] User authentication and authorization.
+- [ ] User profile APIs.
+- [ ] Daily habits APIs.
+- [ ] Green Points APIs.
+- [ ] Rewards and achievements APIs.
+- [ ] Input validation and error handling.
+- [ ] Frontend and backend integration.
+- [ ] Data persistence and synchronization.
+
+### Stage 9 – Advanced Features & Optimization
+
+**Goal:** Improve platform functionality, engagement, accessibility, and performance.
+
+- [ ] Sustainability challenges.
+- [ ] Community participation features.
+- [ ] Leaderboard system.
+- [ ] Environmental learning resources.
+- [ ] Advanced analytics.
+- [ ] User notifications.
+- [ ] Accessibility improvements.
+- [ ] SEO optimization.
+- [ ] Performance optimization.
+- [ ] Mobile responsiveness.
+- [ ] Security review.
+
+### Stage 10 – Testing, Deployment & Documentation
+
+**Goal:** Prepare EcoSaathi for production deployment and final project demonstration.
+
+#### Testing
+- [ ] Functional testing.
+- [ ] Cross-browser testing.
+- [ ] Responsive design testing.
+- [ ] Frontend integration testing.
+- [ ] Backend integration testing.
+- [ ] Error handling and edge-case testing.
+- [ ] Bug fixing.
+
+#### Deployment
+- [ ] Production environment configuration.
+- [ ] Frontend deployment.
+- [ ] Backend deployment.
+- [ ] Database production configuration.
+- [ ] Deployment verification.
+
+#### Documentation
+- [ ] Complete README documentation.
+- [ ] System architecture diagram.
+- [ ] Database architecture documentation.
+- [ ] API documentation.
+- [ ] Final project report.
+- [ ] Project presentation.
+- [ ] Demo preparation.
+
+---
+
+## 5. Planned Website Structure
+
+The final platform is intended to provide a multi-page user experience.
+
+| Page | Purpose |
 |---|---|
-| Waste Segregation Guide | Educational information about waste categories. |
-| Collection Schedule | Displays collection days and timings. |
-| Issue Reporting | Allows residents to report collection problems. |
-| User Authentication | Secure registration and login. |
-| Role-Based Access | Separates resident and administrator permissions. |
-| Admin Dashboard | Helps administrators manage schedules and reports. |
-| Collection Records | Supports basic records of collection activities, if validated. |
-
-### Planned Future Features
-
-- Waste-handover documentation.
-- Operational analytics and reports.
-- Multilingual support.
-- AI-assisted waste classification.
-- Recycling partner coordination.
-- Mobile application.
-- Integrations with waste-management organisations.
-
-Future features will be prioritised based on user needs and pilot results.
+| Home | Platform introduction and overview |
+| About | Information about EcoSaathi |
+| How It Works | Explanation of platform functionality |
+| Explore Nature | Nature-focused experience and environmental awareness |
+| Daily Habits | Track daily eco-friendly activities |
+| Rewards | Green Points, rewards and achievements |
+| My Impact | Personal environmental impact statistics |
+| My Profile | User information and personalized progress |
+| Community | Sustainability challenges and leaderboard |
 
 ---
 
-## 🛠️ Technology Stack
+## 6. Key Development Guidelines
 
-### Frontend
-- React.js
-- Vite
-- JavaScript
-- React Router DOM
-- CSS / Tailwind CSS
+- Maintain a modular and reusable React component architecture.
+- Keep pages and components organized.
+- Maintain consistent UI/UX across the platform.
+- Preserve existing working functionality during new implementations.
+- Use shared state management where multiple pages depend on the same data.
+- Maintain data consistency between localStorage, application state, and backend.
+- Avoid unnecessary dependencies and packages.
+- Follow responsive design principles.
+- Test every major feature before marking it complete.
+- Maintain meaningful Git commits and updated documentation.
 
-### Backend
-- Node.js
-- Express.js
-- REST APIs
+## 7. Final Project Objective
 
-### Database
-- MongoDB
-- Mongoose
+The final objective is to develop EcoSaathi into an interactive sustainability platform that combines:
 
-### Authentication and Security
-- Password hashing
-- Authentication middleware
-- Role-based authorisation
-- Input validation
+1. Daily eco-friendly habit tracking.
+2. Gamification through Green Points and rewards.
+3. Environmental impact monitoring.
+4. Nature exploration and environmental awareness.
+5. Personalized sustainability experiences.
+6. Community engagement and sustainability challenges.
 
-### Development Tools
-- Git
-- GitHub
-- Visual Studio Code
-- Postman
+**EcoSaathi aims to make sustainable living measurable, engaging, and accessible.**
 
 ---
 
-## 🏗️ System Architecture
-
-EcoSaathi will initially follow a modular monolithic architecture.
-
-```text
-                    ECO SAATHI
-                         |
-              -----------------------
-              |                     |
-           Frontend              Backend
-              |                     |
-        React + Vite          Node + Express
-              |                     |
-        React Router          REST APIs
-              |                     |
-        UI Components        Controllers
-              |                     |
-        API Integration       Services
-                                    |
-                              Middleware
-                                    |
-                                Mongoose
-                                    |
-                                MongoDB
-```
-
-### Main Backend Modules
-
-- Authentication Module
-- User Management Module
-- Society Management Module
-- Waste Information Module
-- Collection Schedule Module
-- Issue Reporting Module
-- Collection Records Module
-
----
-
-## 📂 Project Structure
-
-The planned repository structure:
-
-```text
-EcoSaathi/
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── layouts/
-│   │   ├── services/
-│   │   ├── hooks/
-│   │   ├── utils/
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   └── package.json
-│
-├── backend/
-│   ├── src/
-│   │   ├── config/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── controllers/
-│   │   ├── services/
-│   │   ├── middleware/
-│   │   ├── validators/
-│   │   ├── app.js
-│   │   └── server.js
-│   └── package.json
-│
-├── docs/
-│   ├── architecture.md
-│   ├── api-contracts.md
-│   ├── database-design.md
-│   └── testing.md
-│
-├── README.md
-└── .gitignore
-```
-
-*Note: The structure will evolve as development progresses.*
-
----
-
-## ⚙️ Getting Started
-
-### Prerequisites
-
-Make sure you have installed:
-
-- Node.js
-- npm
-- Git
-- MongoDB
-- Visual Studio Code
-
-### 1. Clone the Repository
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-### 2. Navigate to the Project
-
-```bash
-cd EcoSaathi
-```
-
-### 3. Frontend Setup
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-### 4. Backend Setup
-
-Open another terminal:
-
-```bash
-cd backend
-npm install
-npm run dev
-```
-
-### 5. Environment Variables
-
-Create a `.env` file inside the backend directory.
-
-Example:
-
-```env
-PORT=5000
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
-```
-
-Never commit `.env` files or actual credentials to GitHub.
-
-*Setup commands and scripts will be updated as the project implementation progresses.*
-
----
-
-## 🤝 Development Workflow
-
-EcoSaathi is being developed collaboratively by two developers.
-
-### Development Responsibilities
-
-| Area | Primary Responsibility |
-|---|---|
-| Frontend Development | Developer 1 |
-| Backend Development | Developer 2 |
-| Product Planning | Both |
-| System Architecture | Both |
-| API Integration | Both |
-| Testing and Debugging | Both |
-| Code Reviews | Both |
-| Deployment | Both |
-
-### Git Workflow
-
-We follow a feature-branch development approach.
-
-```text
-main
-  |
-  └── develop
-        |
-        ├── feature/frontend-home
-        ├── feature/frontend-reports
-        ├── feature/backend-auth
-        └── feature/backend-issues
-```
-
-All major features should be developed in separate branches, reviewed, tested, and merged into the development branch.
-
----
-
-## 🔮 Future Scope
-
-After validating the initial MVP, potential expansion areas include:
-
-- AI-assisted waste classification.
-- Advanced waste-management analytics.
-- Digital waste-handover tracking.
-- Coordination with authorised recycling partners.
-- Multilingual educational resources.
-- Institutional and campus waste-management solutions.
-- Mobile application development.
-
----
-
-## 🔐 Security and Privacy
-
-We aim to follow responsible development practices:
-
-- Secure password storage using hashing.
-- Server-side input validation.
-- Role-based access control.
-- Protected API endpoints.
-- Environment-based secret management.
-- Minimum necessary collection of personal data.
-- Appropriate access restrictions for society records.
-
----
-
-## 👩‍💻 Team
-
-**EcoSaathi is being developed collaboratively by two developers.**
-
-| Role | Responsibility |
-|---|---|
-| Developer 1 | Frontend Development |
-| Developer 2 | Backend Development |
-
-Both developers contribute to product planning, architecture, integration, testing, and continuous improvement.
-
----
-
-## 📊 Project Status
-
-**Current Stage:** Planning and Initial Development
-
-Our development approach:
-
-1. Understand and validate the problem.
-2. Finalise the MVP requirements.
-3. Design the system architecture.
-4. Develop frontend and backend.
-5. Integrate APIs.
-6. Test complete user workflows.
-7. Conduct a small pilot.
-8. Improve the product based on feedback.
-
----
-
-## 🌍 Our Goal
-
-We believe better waste-management practices begin with awareness, coordination, and responsible action.
-
-Through EcoSaathi, we aim to explore how technology can support communities in building cleaner and more sustainable surroundings.
-
-**EcoSaathi — Segregate Better. Waste Less. Build a Cleaner India.** 🌱
-
----
-
-*This is an evolving project. Features, architecture, and product direction may change as we learn from research, development, and real-world feedback.*
+*This roadmap represents the planned development scope. Individual tasks should be marked complete only after implementation and testing.*
