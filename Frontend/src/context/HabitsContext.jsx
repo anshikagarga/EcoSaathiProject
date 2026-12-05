@@ -41,6 +41,13 @@ const readHabitStore = () => {
 export const HabitsProvider = ({ children }) => {
   const [habitStore, setHabitStore] = useState(readHabitStore);
   const [today, setToday] = useState(getTodayKey);
+  const [impactStats, setImpactStats] = useState({
+    currentStreak: 0,
+    longestStreak: 0,
+    co2SavedKg: 0,
+    waterSavedLiters: 0,
+    plasticSavedGrams: 0,
+  });
 
   useEffect(() => {
     try {
@@ -57,6 +64,17 @@ export const HabitsProvider = ({ children }) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ habitStore, totalCompleted, totalPoints }),
     }).catch(() => {});
+
+    fetch('http://localhost:5000/api/impact/calculate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ habitStore }),
+    })
+      .then((res) => res.json())
+      .then((resData) => {
+        if (resData && resData.data) setImpactStats(resData.data);
+      })
+      .catch(() => {});
   }, [habitStore]);
 
   useEffect(() => {
@@ -90,8 +108,8 @@ export const HabitsProvider = ({ children }) => {
   const totalPoints = totalCompleted * POINTS_PER_HABIT;
 
   const value = useMemo(() => ({
-    habitStore, completedIds, today, toggleHabit, resetToday, totalCompleted, totalPoints, pointsPerHabit: POINTS_PER_HABIT,
-  }), [habitStore, completedIds, today, toggleHabit, resetToday, totalCompleted, totalPoints]);
+    habitStore, completedIds, today, toggleHabit, resetToday, totalCompleted, totalPoints, pointsPerHabit: POINTS_PER_HABIT, impactStats,
+  }), [habitStore, completedIds, today, toggleHabit, resetToday, totalCompleted, totalPoints, impactStats]);
 
   return <HabitsContext.Provider value={value}>{children}</HabitsContext.Provider>;
 };

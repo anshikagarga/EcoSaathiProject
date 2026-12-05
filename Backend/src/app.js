@@ -7,6 +7,9 @@ const authRoutes = require('./routes/authRoutes');
 const scheduleRoutes = require('./routes/scheduleRoutes');
 const issueRoutes = require('./routes/issueRoutes');
 const habitRoutes = require('./routes/habitRoutes');
+const impactRoutes = require('./routes/impactRoutes');
+const profileRoutes = require('./routes/profileRoutes');
+const leaderboardRoutes = require('./routes/leaderboardRoutes');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 
 const app = express();
@@ -39,6 +42,9 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/habits', habitRoutes);
+app.use('/api/impact', impactRoutes);
+app.use('/api/profile', profileRoutes);
+app.use('/api/leaderboard', leaderboardRoutes);
 app.use('/api/schedules', scheduleRoutes);
 app.use('/api/issues', issueRoutes);
 app.use('/api/admin/issues', issueRoutes);
