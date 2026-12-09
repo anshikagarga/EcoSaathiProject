@@ -1,0 +1,119 @@
+.nature-motion {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.nature-sunlight {
+  position: absolute;
+  top: -18%;
+  right: -10%;
+  width: min(62vw, 680px);
+  height: min(62vw, 680px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(242, 217, 160, 0.32) 0%,
+    rgba(197, 223, 138, 0.16) 42%,
+    transparent 72%
+  );
+  animation: nature-sun-pulse 12s ease-in-out infinite;
+}
+
+.nature-particle {
+  position: absolute;
+  display: block;
+  opacity: 0.68;
+  animation: nature-float var(--nm-duration, 15s) ease-in-out var(--nm-delay, 0s) infinite;
+}
+
+.nature-motion--leaves .nature-particle {
+  color: rgba(36, 91, 66, 0.65);
+}
+
+.nature-motion--dust .nature-particle {
+  border-radius: 50%;
+  background: rgba(196, 154, 112, 0.65);
+}
+
+.nature-motion--gold .nature-particle {
+  border-radius: 50%;
+  background: radial-gradient(circle, #F2D9A0, #C49A70);
+  box-shadow: 0 0 8px rgba(242, 217, 160, 0.75);
+}
+
+.nature-motion--petals .nature-particle {
+  border-radius: 70% 30% 60% 40%;
+  background: rgba(233, 184, 181, 0.85);
+  border: 1px solid rgba(180, 100, 105, 0.25);
+}
+
+.nature-motion--fireflies .nature-particle {
+  border-radius: 50%;
+  background: #C5DF8A;
+  box-shadow: 0 0 12px 3px rgba(197, 223, 138, 0.8);
+}
+
+.nature-motion--snow .nature-particle {
+  border-radius: 50%;
+  background: rgba(131, 185, 208, 0.7);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+}
+
+.nature-motion--wind .nature-particle {
+  height: 2px !important;
+  border-radius: 999px;
+  background: rgba(77, 153, 144, 0.55);
+}
+
+.nature-motion--mist .nature-particle {
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(131, 185, 208, 0.28), transparent 70%);
+}
+
+.nature-motion--water .nature-particle {
+  border-radius: 50%;
+  background: rgba(77, 153, 144, 0.45);
+  border: 1px solid rgba(36, 91, 66, 0.25);
+}
+
+.nature-motion--butterflies .nature-particle {
+  border-radius: 60% 40% 70% 30%;
+  background: rgba(242, 217, 160, 0.85);
+  border: 1px solid rgba(196, 154, 112, 0.45);
+}
+
+@keyframes nature-sun-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes nature-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(var(--nm-rotate, 0deg));
+  }
+  50% {
+    transform: translate3d(16px, -26px, 0) rotate(calc(var(--nm-rotate, 0deg) + 16deg));
+  }
+}
+
+@media (max-width: 640px) {
+  .nature-particle--desktop-only {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nature-sunlight,
+  .nature-particle {
+    animation: none;
+  }
+}

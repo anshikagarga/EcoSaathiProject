@@ -16,6 +16,14 @@
   --color-moss: #D8E8C8;
   --color-blossom: #E8D7CF;
 
+  /* Nature-inspired multi-color accents */
+  --color-forest-nature: #245B42;
+  --color-sky-blue: #83B9D0;
+  --color-ocean-teal: #4D9990;
+  --color-earth-brown: #C49A70;
+  --color-warm-sand: #F2D9A0;
+  --color-flower-pink: #E9B8B5;
+
   /* Surfaces */
   --color-background: #F4F6E9;
   --color-surface: #FAFAF5;
@@ -78,9 +86,9 @@
   --radius-pill: 999px;
 
   /* Shadows */
-  --shadow-soft: 0 8px 28px rgba(49, 92, 59, 0.07);
-  --shadow-card: 0 14px 36px rgba(49, 92, 59, 0.11);
-  --shadow-floating: 0 20px 52px rgba(49, 92, 59, 0.14);
+  --shadow-soft: 0 8px 28px rgba(30, 59, 37, 0.06);
+  --shadow-card: 0 14px 36px rgba(30, 59, 37, 0.1);
+  --shadow-floating: 0 22px 54px rgba(13, 39, 27, 0.14);
 
   /* Layout */
   --container-width: 1200px;
@@ -88,7 +96,7 @@
 
   /* Motion */
   --ease-natural: cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-fast: 180ms ease;
+  --transition-fast: 180ms var(--ease-natural);
   --transition-normal: 300ms var(--ease-natural);
   --transition-slow: 600ms var(--ease-natural);
 }
@@ -153,12 +161,12 @@ ol {
 }
 
 ::selection {
-  background: var(--color-lavender);
-  color: var(--color-forest);
+  background: var(--color-leaf-highlight);
+  color: var(--color-forest-deep);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-lavender);
+  outline: 3px solid var(--color-forest);
   outline-offset: 3px;
 }
 

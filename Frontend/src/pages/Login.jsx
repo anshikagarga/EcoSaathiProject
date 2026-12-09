@@ -1,11 +1,16 @@
 ﻿import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { LogIn, Mail, Lock } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import { ScrollReveal } from '../components/ui/ScrollReveal';
+import NatureMotion from '../components/nature/NatureMotion';
 import './Register.css';
 
 const Login = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { login } = useAuth();
+  const redirectTo = location.state?.from?.pathname || '/dashboard';
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -25,9 +30,8 @@ const Login = () => {
       if (!res.ok) {
         setError(data.message || 'Invalid email or password');
       } else {
-        localStorage.setItem('ecosaathi_token', data.token);
-        localStorage.setItem('ecosaathi_user', JSON.stringify(data.user));
-        navigate('/dashboard');
+        login(data.token, data.user);
+        navigate(redirectTo, { replace: true });
       }
     } catch (err) {
       setError('Backend server not running on port 5000.');
@@ -37,7 +41,9 @@ const Login = () => {
   };
 
   return (
-    <ScrollReveal className="eco-auth-card eco-register-card" variant="fade-up" amount="some">
+    <>
+      <NatureMotion preset="login" />
+      <ScrollReveal className="eco-auth-card eco-register-card" variant="fade-up" amount="some">
       <div className="eco-auth-badge" aria-hidden="true"><LogIn size={24} /></div>
       <h1>Welcome Back</h1>
       <p className="eco-register-description">Sign in to continue tracking your daily green habits.</p>
@@ -64,6 +70,7 @@ const Login = () => {
       <div className="eco-register-login">New to EcoSaathi? <Link to="/register">Create Account</Link></div>
       <Link to="/" className="eco-register-home">Return to Home</Link>
     </ScrollReveal>
+    </>
   );
 };
 export default Login;

@@ -1,0 +1,44 @@
+.eco-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-10);
+}
+
+.eco-section-header--center {
+  align-items: center;
+  text-align: center;
+}
+
+.eco-section-header--left {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.eco-section-subtitle {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-soft-green);
+  color: var(--color-forest);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eco-section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: var(--color-forest-deep);
+  line-height: 1.2;
+}
+
+.eco-section-description {
+  max-width: 620px;
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}

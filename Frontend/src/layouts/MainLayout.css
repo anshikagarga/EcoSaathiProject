@@ -3,6 +3,7 @@
     display: flex;
     flex-direction: column;
     background-color: var(--color-background);
+    overflow-x: clip;
 }
 
 .main-layout-content {

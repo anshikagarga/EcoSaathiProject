@@ -1,6 +1,7 @@
 import { Recycle, Sprout, Users } from 'lucide-react';
 import { ScrollReveal, StaggerReveal, StaggerItem } from '../ui/ScrollReveal';
 import FloatingLeaves from '../ui/FloatingLeaves';
+import Badge from '../ui/Badge';
 import './Mission.css';
 
 const MISSION_HIGHLIGHTS = [
@@ -29,7 +30,7 @@ const Mission = () => {
 
       <StaggerReveal className="mission-content" stagger={0.1} delayChildren={0.05}>
         <StaggerItem distance={16}>
-          <span className="mission-label">OUR MISSION</span>
+          <Badge variant="success" className="mission-label">OUR MISSION</Badge>
         </StaggerItem>
 
         <StaggerItem distance={20}>

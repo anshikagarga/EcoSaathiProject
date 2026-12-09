@@ -2,6 +2,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { UserPlus, Eye, EyeOff, User, Mail, Lock } from 'lucide-react';
 import { ScrollReveal } from '../components/ui/ScrollReveal';
+import NatureMotion from '../components/nature/NatureMotion';
 import './Register.css';
 
 const Register = () => {
@@ -59,7 +60,9 @@ const Register = () => {
   };
 
   return (
-    <ScrollReveal className="eco-auth-card eco-register-card" variant="fade-up" amount="some">
+    <>
+      <NatureMotion preset="register" />
+      <ScrollReveal className="eco-auth-card eco-register-card" variant="fade-up" amount="some">
       <div className="eco-auth-badge" aria-hidden="true"><UserPlus size={24} /></div>
       <h1>Join EcoSaathi</h1>
       <p className="eco-register-description">Start your journey towards a greener and more sustainable lifestyle.</p>
@@ -110,6 +113,7 @@ const Register = () => {
       <div className="eco-register-login">Already have an account? <Link to="/login">Login</Link></div>
       <Link to="/" className="eco-register-home">Return to Home</Link>
     </ScrollReveal>
+    </>
   );
 };
 export default Register;
