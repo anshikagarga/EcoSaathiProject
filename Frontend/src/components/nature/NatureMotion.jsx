@@ -30,8 +30,7 @@ const NatureMotion = ({ preset = 'home', className = '' }) => {
   return (
     <div
       ref={containerRef}
-      className={
-ature-motion nature-motion-- .trim()}
+      className={('nature-motion nature-motion--' + config.type + ' ' + className).trim()}
       aria-hidden="true"
     >
       {config.sunlight && <div className="nature-sunlight" />}
@@ -56,16 +55,15 @@ ature-motion nature-motion-- .trim()}
       {config.particles.map((p) => (
         <span
           key={p.id}
-          className={
-ature-particle nature-depth-}
+          className={'nature-particle nature-depth-' + (p.depth || 1)}
           style={{
             left: p.left,
             top: p.top,
-            width: config.type === 'rain' ? '2px' : ${p.size}px,
-            height: ${p.size}px,
+            width: config.type === 'rain' ? '2px' : p.size + 'px',
+            height: p.size + 'px',
             '--nm-duration': p.duration,
             '--nm-delay': p.delay,
-            '--nm-rotate': ${p.rotate || 0}deg,
+            '--nm-rotate': (p.rotate || 0) + 'deg',
           }}
         >
           {(config.type === 'leaves' || config.type === 'petals') && (
