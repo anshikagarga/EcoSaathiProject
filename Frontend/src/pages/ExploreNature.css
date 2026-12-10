@@ -437,3 +437,7 @@ main:has(.nature-category-card) {
 .explore-page { background: linear-gradient(180deg, #bae6fd 0%, #dcfce7 52%, #e0f2fe 100%) !important; min-height: 100vh; }
 .explore-page > section:first-child { background: transparent !important; background-image: none !important; }
 
+
+.explore-page, .explore-page > * { background: transparent !important; background-image: none !important; }
+.explore-page { background: linear-gradient(180deg, #bae6fd 0%, #dcfce7 52%, #e0f2fe 100%) !important; min-height: 100vh; }
+
