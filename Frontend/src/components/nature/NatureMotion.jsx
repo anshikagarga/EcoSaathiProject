@@ -1,77 +1,72 @@
 ﻿import { useEffect, useRef } from 'react';
-import { NATURE_PRESETS } from './naturePresets';
+import { useLocation } from 'react-router-dom';
 import './NatureMotion.css';
 
-const NatureMotion = ({ preset = 'home', className = '' }) => {
+const NatureMotion = () => {
   const containerRef = useRef(null);
-  const config = NATURE_PRESETS[preset] || NATURE_PRESETS.home;
+  const { pathname } = useLocation();
+
+  let scene = 'home';
+  if (pathname.startsWith('/explore-nature')) scene = 'snow';
+  else if (pathname.startsWith('/community')) scene = 'rain';
+  else if (pathname.startsWith('/daily-habits')) scene = 'petals';
+  else if (pathname.startsWith('/rewards') || pathname.startsWith('/profile')) scene = 'fireflies';
 
   useEffect(() => {
-    let rafId = null;
-    const handleMouseMove = (e) => {
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        if (containerRef.current) {
-          const x = (e.clientX / window.innerWidth - 0.5) * 24;
-          const y = (e.clientY / window.innerHeight - 0.5) * 18;
-          containerRef.current.style.setProperty('--mouse-x', x.toFixed(1) + 'px');
-          containerRef.current.style.setProperty('--mouse-y', y.toFixed(1) + 'px');
-        }
-        rafId = null;
-      });
+    const onMove = (e) => {
+      if (!containerRef.current) return;
+      const x = (e.clientX / window.innerWidth - 0.5) * 35;
+      const y = (e.clientY / window.innerHeight - 0.5) * 25;
+      containerRef.current.style.setProperty('--mx', x.toFixed(1) + 'px');
+      containerRef.current.style.setProperty('--my', y.toFixed(1) + 'px');
     };
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
+    window.addEventListener('mousemove', onMove, { passive: true });
+    return () => window.removeEventListener('mousemove', onMove);
   }, []);
 
+  const items = Array.from({ length: 24 }, (_, i) => ({
+    id: i,
+    left: ((i * 4.2 + 2) % 96) + '%',
+    delay: ((i % 8) * 0.45) + 's',
+    dur: scene === 'rain' ? (1.1 + (i % 4) * 0.2) + 's' : (5.5 + (i % 5)) + 's',
+    size: scene === 'rain' ? 24 : scene === 'snow' ? 11 + (i % 4) * 2 : 24 + (i % 3) * 5,
+    depth: (i % 3) + 1
+  }));
+
   return (
-    <div
-      ref={containerRef}
-      className={('nature-motion nature-motion--' + config.type + ' ' + className).trim()}
-      aria-hidden="true"
-    >
-      {config.sunlight && <div className="nature-sunlight" />}
+    <div ref={containerRef} className={'eco-3d-stage eco-scene-' + scene} aria-hidden="true">
+      {/* 3D Swaying Trees on Left & Right */}
+      <div className="eco-3d-trees">
+        <svg className="eco-tree eco-tree-left" viewBox="0 0 260 360">
+          <path d="M45 360 C50 240, 68 170, 35 90 C80 125, 95 180, 90 360 Z" fill="#1b5e20" opacity="0.32" />
+          <circle cx="62" cy="100" r="68" fill="#2e7d32" opacity="0.28" />
+          <circle cx="108" cy="142" r="52" fill="#43a047" opacity="0.25" />
+          <circle cx="28" cy="160" r="48" fill="#66bb6a" opacity="0.28" />
+        </svg>
+        <svg className="eco-tree eco-tree-right" viewBox="0 0 260 360">
+          <path d="M215 360 C210 240, 192 170, 225 90 C180 125, 165 180, 170 360 Z" fill="#1b5e20" opacity="0.32" />
+          <circle cx="198" cy="100" r="68" fill="#2e7d32" opacity="0.28" />
+          <circle cx="152" cy="142" r="52" fill="#43a047" opacity="0.25" />
+          <circle cx="232" cy="160" r="48" fill="#66bb6a" opacity="0.28" />
+        </svg>
+      </div>
 
-      {config.trees && (
-        <div className="nature-3d-canopy">
-          <svg className="nature-tree nature-tree--left" viewBox="0 0 240 320" fill="none">
-            <path d="M40 320 C45 220, 60 160, 30 90 C70 120, 85 170, 80 320 Z" fill="rgba(46, 125, 50, 0.14)" />
-            <circle cx="55" cy="95" r="58" fill="rgba(76, 175, 80, 0.12)" />
-            <circle cx="95" cy="130" r="46" fill="rgba(56, 142, 60, 0.11)" />
-            <circle cx="25" cy="145" r="42" fill="rgba(102, 187, 106, 0.12)" />
-          </svg>
-          <svg className="nature-tree nature-tree--right" viewBox="0 0 240 320" fill="none">
-            <path d="M200 320 C195 210, 180 150, 210 85 C170 115, 155 165, 160 320 Z" fill="rgba(46, 125, 50, 0.14)" />
-            <circle cx="185" cy="90" r="62" fill="rgba(76, 175, 80, 0.12)" />
-            <circle cx="145" cy="135" r="48" fill="rgba(56, 142, 60, 0.11)" />
-            <circle cx="210" cy="150" r="44" fill="rgba(102, 187, 106, 0.12)" />
-          </svg>
-        </div>
-      )}
-
-      {config.particles.map((p) => (
+      {/* Falling / Floating 3D Particles */}
+      {items.map((p) => (
         <span
           key={p.id}
-          className={'nature-particle nature-depth-' + (p.depth || 1)}
+          className={'eco-drop eco-d-' + p.depth}
           style={{
             left: p.left,
-            top: p.top,
-            width: config.type === 'rain' ? '2px' : p.size + 'px',
+            width: scene === 'rain' ? '2.5px' : p.size + 'px',
             height: p.size + 'px',
-            '--nm-duration': p.duration,
-            '--nm-delay': p.delay,
-            '--nm-rotate': (p.rotate || 0) + 'deg',
+            animationDelay: p.delay,
+            animationDuration: p.dur,
           }}
         >
-          {(config.type === 'leaves' || config.type === 'petals') && (
+          {(scene === 'home' || scene === 'petals') && (
             <svg viewBox="0 0 32 32" width="100%" height="100%">
-              <path
-                d="M27 5C16.5 5.2 8.2 11.4 6 22.5c-.2 1.1.7 2 1.8 1.8C19 22.1 25.8 14.8 27 5Z"
-                fill="currentColor"
-              />
+              <path d="M27 5C16.5 5.2 8.2 11.4 6 22.5c-.2 1.1.7 2 1.8 1.8C19 22.1 25.8 14.8 27 5Z" fill={scene === 'petals' ? '#81c784' : '#2e7d32'} />
             </svg>
           )}
         </span>
