@@ -51,7 +51,7 @@
     background: rgba(244, 246, 233, 0.12);
     border: 1px solid rgba(197, 223, 138, 0.32);
 
-    color: #258051;
+    color: #32db84;
     font-size: var(--text-xs);
     font-weight: 700;
     letter-spacing: 2px;
@@ -145,7 +145,7 @@
     background: rgba(197, 223, 138, 0.18);
     border: 1px solid rgba(197, 223, 138, 0.3);
 
-    color: #183D2A;
+    color: #091810;
     font-size: var(--text-xs);
     font-weight: 700;
 }
@@ -196,7 +196,7 @@
     font-family: var(--font-heading);
     font-size: var(--text-xl);
     font-weight: 700;
-    color: #0a552e;
+    color: #0bb15b;
 }
 
 .garden-percentage {
@@ -209,7 +209,7 @@
 .garden-stage-message {
     font-size: var(--text-sm);
     line-height: 1.6;
-    color: #14271d;
+    color: #3dd182;
 }
 
 .garden-progress-track {
@@ -240,11 +240,11 @@
 
 .garden-count {
     font-size: var(--text-sm);
-    color: #06522a;
+    color: #5bc78d;
 }
 
 .garden-count strong {
-    color: #0a552e;
+    color: #54d391;
     font-weight: 700;
 }
 
@@ -257,7 +257,7 @@
     border-radius: var(--radius-pill);
     border: 1px solid rgba(244, 246, 233, 0.25);
     background: rgba(244, 246, 233, 0.08);
-    color: #063d21;
+    color: #83dbae;
 
     font-size: var(--text-xs);
     font-weight: 600;
@@ -600,7 +600,7 @@
     margin: 0 auto 1.5rem;
     padding: 0.5rem 0;
 
-    color: #183D2A !important;
+    color: #46b47b !important;
     font-family: var(--font-heading);
     font-size: clamp(1.8rem, 3.5vw, 2.75rem);
     font-weight: 800;

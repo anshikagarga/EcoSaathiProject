@@ -1,4 +1,4 @@
-.explore-page {
+﻿.explore-page {
   width: 100%;
   background-color: var(--color-background);
 }
@@ -391,18 +391,53 @@ main:has(.nature-category-card) {
   background: linear-gradient(180deg, #dbeafe 0%, #dcfce7 50%, #ecfdf5 100%) !important;
 }
 
-.eco-main-layout section,
-.eco-main-layout > main > div {
-  background-color: transparent !important;
-}
 
-.eco-main-layout * {
-  --bg-override: transparent;
+
+
+
+
+/* Clean Sky Blue & Mint background for Explore Nature without changing any fonts or buttons */
+.eco-explore-page {
+  background: linear-gradient(180deg, #bae6fd 0%, #dcfce7 52%, #e0f2fe 100%) !important;
 }
-.eco-main-layout header,
-.eco-main-layout section,
-.eco-main-layout div[class*="hero"],
-.eco-main-layout div[class*="explore"] {
+.eco-explore-hero {
   background: transparent !important;
   background-image: none !important;
 }
+
+/* Apply Sky Blue & Mint background strictly to Explore Nature page only */
+.eco-explore-page {
+  background: linear-gradient(180deg, #bae6fd 0%, #dcfce7 52%, #e0f2fe 100%) !important;
+}
+.eco-explore-page .eco-explore-hero {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+
+/* Clean Sky Blue & Mint background strictly for Explore Nature page */
+.eco-explore-page {
+  background: linear-gradient(180deg, #bae6fd 0%, #dcfce7 52%, #e0f2fe 100%) !important;
+}
+.eco-explore-page > section:first-child {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Clean Sky Blue & Mint background strictly for Explore Nature page */
+.eco-explore-page {
+  background: linear-gradient(180deg, #bae6fd 0%, #dcfce7 52%, #e0f2fe 100%) !important;
+}
+.eco-explore-page section,
+.eco-explore-page div[class*="hero"] {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+.explore-page { background: linear-gradient(180deg, #bae6fd 0%, #dcfce7 52%, #e0f2fe 100%) !important; min-height: 100vh; }
+.explore-page > section:first-child { background: transparent !important; background-image: none !important; }
+
+
+.explore-page, .explore-page > * { background: transparent !important; background-image: none !important; }
+.explore-page { background: linear-gradient(180deg, #bae6fd 0%, #dcfce7 52%, #e0f2fe 100%) !important; min-height: 100vh; }
+
