@@ -1,0 +1,101 @@
+activity_id,user_id,activity_date,habit_name,category,completed,water_saved_liters,waste_recycled_kg,trees_planted,points_earned,community_participation
+A030,U023,2026-01-02,Segregate Waste,Waste Management,1,0.0,0.69,0,10,1
+A054,U022,2026-01-03,Plant a Tree,Tree Plantation,1,0.0,0.0,0,10,1
+A045,U005,2026-01-05,Avoid Single-Use Plastic,Plastic Reduction,1,0.0,0.0,0,10,1
+A005,U005,2026-01-06,Save Electricity,Energy Conservation,1,0.0,0.0,0,10,0
+A004,U017,2026-01-09,Plant a Tree,Tree Plantation,1,0.0,0.0,0,10,0
+A029,U022,2026-01-09,Save Water,Water Conservation,1,12.5,0.0,0,10,0
+A059,U001,2026-01-10,Use Public Transport,Carbon Reduction,0,0.0,0.0,0,0,0
+A075,U013,2026-01-10,Save Electricity,Energy Conservation,1,0.0,0.0,0,10,0
+A069,U006,2026-01-11,Recycle Paper,Waste Management,0,0.0,0.0,0,0,0
+A056,U015,2026-01-12,Save Electricity,Energy Conservation,1,0.0,0.0,0,10,0
+A098,U022,2026-01-12,Save Electricity,Energy Conservation,1,0.0,0.0,0,10,0
+A053,U028,2026-01-12,Segregate Waste,Waste Management,1,0.0,0.54,0,10,0
+A058,U020,2026-01-14,Save Electricity,Energy Conservation,0,0.0,0.0,0,0,0
+A067,U028,2026-01-14,Segregate Waste,Waste Management,1,0.0,1.07,0,10,0
+A080,U013,2026-01-15,Plant a Tree,Tree Plantation,1,0.0,0.0,0,10,0
+A090,U006,2026-01-16,Segregate Waste,Waste Management,1,0.0,0.47,0,10,0
+A052,U007,2026-01-16,Avoid Single-Use Plastic,Plastic Reduction,0,0.0,0.0,0,0,0
+A023,U024,2026-01-16,Segregate Waste,Waste Management,0,0.0,0.0,0,0,0
+A088,U025,2026-01-16,Save Water,Water Conservation,1,5.2,0.0,0,10,1
+A044,U005,2026-01-17,Segregate Waste,Waste Management,1,0.0,0.92,0,10,1
+A051,U015,2026-01-18,Save Water,Water Conservation,1,19.9,0.0,0,10,1
+A081,U023,2026-01-21,Avoid Single-Use Plastic,Plastic Reduction,1,0.0,0.0,0,10,0
+A046,U027,2026-01-21,Save Electricity,Energy Conservation,1,0.0,0.0,0,10,1
+A073,U029,2026-01-22,Save Electricity,Energy Conservation,1,0.0,0.0,0,10,0
+A013,U025,2026-01-26,Save Electricity,Energy Conservation,1,0.0,0.0,0,10,0
+A021,U016,2026-01-27,Save Electricity,Energy Conservation,1,0.0,0.0,0,10,0
+A097,U003,2026-01-29,Avoid Single-Use Plastic,Plastic Reduction,0,0.0,0.0,0,0,0
+A010,U007,2026-01-30,Use Reusable Bottle,Plastic Reduction,0,0.0,0.0,0,0,0
+A078,U016,2026-01-30,Plant a Tree,Tree Plantation,1,0.0,0.0,0,10,0
+A062,U016,2026-01-31,Use Public Transport,Carbon Reduction,1,0.0,0.0,0,10,0
+A026,U029,2026-01-31,Plant a Tree,Tree Plantation,1,0.0,0.0,0,10,0
+A035,U013,2026-02-01,Recycle Paper,Waste Management,1,0.0,0.26,0,10,1
+A038,U025,2026-02-02,Segregate Waste,Waste Management,1,0.0,1.43,0,10,0
+A048,U008,2026-02-04,Segregate Waste,Waste Management,0,0.0,0.0,0,0,1
+A071,U023,2026-02-05,Use Public Transport,Carbon Reduction,1,0.0,0.0,0,10,0
+A022,U025,2026-02-07,Use Public Transport,Carbon Reduction,1,0.0,0.0,0,10,0
+A019,U030,2026-02-09,Segregate Waste,Waste Management,0,0.0,0.0,0,0,0
+A003,U024,2026-02-10,Use Public Transport,Carbon Reduction,1,0.0,0.0,0,10,1
+A065,U026,2026-02-10,Segregate Waste,Waste Management,1,0.0,0.86,0,10,1
+A006,U027,2026-02-10,Use Public Transport,Carbon Reduction,1,0.0,0.0,0,10,1
+A061,U009,2026-02-12,Recycle Paper,Waste Management,1,0.0,0.25,0,10,0
+A066,U018,2026-02-12,Use Public Transport,Carbon Reduction,0,0.0,0.0,0,0,0
+A072,U006,2026-02-14,Save Electricity,Energy Conservation,1,0.0,0.0,0,10,0
+A033,U021,2026-02-14,Use Reusable Bottle,Plastic Reduction,1,0.0,0.0,0,10,0
+A002,U004,2026-02-16,Save Water,Water Conservation,1,19.5,0.0,0,10,1
+A047,U013,2026-02-16,Save Water,Water Conservation,1,19.8,0.0,0,10,1
+A092,U015,2026-02-16,Avoid Single-Use Plastic,Plastic Reduction,1,0.0,0.0,0,10,1
+A070,U021,2026-02-16,Use Reusable Bottle,Plastic Reduction,0,0.0,0.0,0,0,0
+A042,U012,2026-02-19,Use Reusable Bottle,Plastic Reduction,0,0.0,0.0,0,0,0
+A084,U016,2026-02-19,Use Public Transport,Carbon Reduction,1,0.0,0.0,0,10,1
+A099,U019,2026-02-19,Use Reusable Bottle,Plastic Reduction,1,0.0,0.0,0,10,1
+A017,U017,2026-02-20,Use Public Transport,Carbon Reduction,1,0.0,0.0,0,10,0
+A091,U021,2026-02-20,Use Reusable Bottle,Plastic Reduction,1,0.0,0.0,0,10,0
+A068,U005,2026-02-21,Save Electricity,Energy Conservation,0,0.0,0.0,0,0,0
+A089,U003,2026-02-23,Recycle Paper,Waste Management,1,0.0,2.43,0,10,1
+A093,U024,2026-02-23,Use Reusable Bottle,Plastic Reduction,1,0.0,0.0,0,10,0
+A018,U001,2026-02-24,Avoid Single-Use Plastic,Plastic Reduction,1,0.0,0.0,0,10,0
+A063,U009,2026-02-24,Use Public Transport,Carbon Reduction,1,0.0,0.0,0,10,0
+A087,U018,2026-02-25,Save Electricity,Energy Conservation,0,0.0,0.0,0,0,1
+A085,U002,2026-02-26,Use Public Transport,Carbon Reduction,1,0.0,0.0,0,10,1
+A016,U015,2026-02-28,Use Reusable Bottle,Plastic Reduction,0,0.0,0.0,0,0,1
+A057,U029,2026-03-01,Avoid Single-Use Plastic,Plastic Reduction,1,0.0,0.0,0,10,0
+A036,U015,2026-03-02,Recycle Paper,Waste Management,1,0.0,0.43,0,10,0
+A011,U019,2026-03-02,Avoid Single-Use Plastic,Plastic Reduction,1,0.0,0.0,0,10,1
+A025,U021,2026-03-04,Recycle Paper,Waste Management,1,0.0,1.27,0,10,0
+A015,U002,2026-03-05,Recycle Paper,Waste Management,1,0.0,1.48,0,10,0
+A031,U003,2026-03-06,Recycle Paper,Waste Management,1,0.0,1.96,0,10,0
+A050,U027,2026-03-06,Use Reusable Bottle,Plastic Reduction,0,0.0,0.0,0,0,0
+A094,U013,2026-03-07,Save Water,Water Conservation,0,0.0,0.0,0,0,1
+A040,U022,2026-03-07,Save Water,Water Conservation,1,8.5,0.0,0,10,1
+A028,U009,2026-03-08,Use Public Transport,Carbon Reduction,1,0.0,0.0,0,10,0
+A055,U018,2026-03-08,Save Water,Water Conservation,0,0.0,0.0,0,0,0
+A060,U025,2026-03-08,Save Electricity,Energy Conservation,1,0.0,0.0,0,10,1
+A001,U007,2026-03-11,Save Water,Water Conservation,1,21.7,0.0,0,10,1
+A095,U023,2026-03-11,Save Electricity,Energy Conservation,1,0.0,0.0,0,10,0
+A041,U030,2026-03-11,Save Electricity,Energy Conservation,0,0.0,0.0,0,0,1
+A032,U002,2026-03-12,Plant a Tree,Tree Plantation,0,0.0,0.0,0,0,0
+A007,U015,2026-03-12,Plant a Tree,Tree Plantation,0,0.0,0.0,0,0,0
+A014,U020,2026-03-12,Use Reusable Bottle,Plastic Reduction,0,0.0,0.0,0,0,1
+A096,U011,2026-03-13,Save Electricity,Energy Conservation,1,0.0,0.0,0,10,0
+A082,U029,2026-03-13,Segregate Waste,Waste Management,1,0.0,2.12,0,10,0
+A076,U028,2026-03-14,Save Electricity,Energy Conservation,0,0.0,0.0,0,0,1
+A043,U020,2026-03-16,Segregate Waste,Waste Management,1,0.0,1.09,0,10,1
+A012,U012,2026-03-17,Plant a Tree,Tree Plantation,1,0.0,0.0,1,10,1
+A100,U029,2026-03-18,Recycle Paper,Waste Management,1,0.0,2.96,0,10,1
+A020,U009,2026-03-19,Use Public Transport,Carbon Reduction,1,0.0,0.0,0,10,0
+A079,U021,2026-03-19,Save Electricity,Energy Conservation,1,0.0,0.0,0,10,0
+A039,U010,2026-03-22,Save Water,Water Conservation,0,0.0,0.0,0,0,0
+A027,U008,2026-03-23,Segregate Waste,Waste Management,1,0.0,0.94,0,10,1
+A086,U004,2026-03-24,Use Reusable Bottle,Plastic Reduction,1,0.0,0.0,0,10,1
+A083,U029,2026-03-24,Plant a Tree,Tree Plantation,1,0.0,0.0,0,10,0
+A074,U016,2026-03-25,Recycle Paper,Waste Management,0,0.0,0.0,0,0,0
+A008,U023,2026-03-25,Save Water,Water Conservation,0,0.0,0.0,0,0,1
+A024,U005,2026-03-26,Plant a Tree,Tree Plantation,1,0.0,0.0,0,10,0
+A049,U027,2026-03-26,Save Water,Water Conservation,1,4.8,0.0,0,10,1
+A037,U029,2026-03-26,Recycle Paper,Waste Management,1,0.0,1.53,0,10,0
+A064,U027,2026-03-28,Recycle Paper,Waste Management,1,0.0,1.39,0,10,1
+A009,U024,2026-03-29,Segregate Waste,Waste Management,1,0.0,1.24,0,10,0
+A077,U019,2026-03-30,Use Reusable Bottle,Plastic Reduction,1,0.0,0.0,0,10,1
+A034,U018,2026-03-31,Save Water,Water Conservation,1,5.9,0.0,0,10,1
