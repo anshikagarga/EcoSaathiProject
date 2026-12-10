@@ -383,3 +383,10 @@
 main:has(.nature-category-card) {
   background: linear-gradient(180deg, #e0f2fe 0%, #dcfce7 48%, #f0fdf4 100%) !important;
 }
+
+/* Enhanced Alpine Mist Background for Explore Nature Snowfall Scene */
+.eco-explore-page,
+.explore-nature-page,
+main:has(.nature-category-card) {
+  background: linear-gradient(180deg, #dbeafe 0%, #dcfce7 50%, #ecfdf5 100%) !important;
+}
