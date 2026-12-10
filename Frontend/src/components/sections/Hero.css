@@ -1,4 +1,4 @@
-
+﻿
 /* =========================================
    ECOSAATHI - HERO SECTION
    Phase 1 | Hero Image Fix
@@ -525,12 +525,4 @@
     }
 }
 
-/* Restore rich dark forest background so white hero text & buttons stand out clearly */
-.eco-hero,
-section[class*="hero"] {
-  background: linear-gradient(135deg, #0b2e1e 0%, #14532d 55%, #166534 100%) !important;
-  color: #ffffff !important;
-}
-
-.hero { background: linear-gradient(135deg, #0b2e1e 0%, #14532d 55%, #166534 100%) !important; color: #ffffff !important; }
 

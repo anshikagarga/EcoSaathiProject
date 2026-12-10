@@ -423,3 +423,13 @@ main:has(.nature-category-card) {
   background: transparent !important;
   background-image: none !important;
 }
+
+/* Clean Sky Blue & Mint background strictly for Explore Nature page */
+.eco-explore-page {
+  background: linear-gradient(180deg, #bae6fd 0%, #dcfce7 52%, #e0f2fe 100%) !important;
+}
+.eco-explore-page section,
+.eco-explore-page div[class*="hero"] {
+  background: transparent !important;
+  background-image: none !important;
+}
