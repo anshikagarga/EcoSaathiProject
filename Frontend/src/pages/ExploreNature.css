@@ -390,3 +390,8 @@ main:has(.nature-category-card) {
 main:has(.nature-category-card) {
   background: linear-gradient(180deg, #dbeafe 0%, #dcfce7 50%, #ecfdf5 100%) !important;
 }
+
+.eco-main-layout section,
+.eco-main-layout > main > div {
+  background-color: transparent !important;
+}
