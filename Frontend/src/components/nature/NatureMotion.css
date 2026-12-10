@@ -64,7 +64,7 @@
 
 /* Explore Nature Snowfall */
 .eco-scene-snow .eco-drop {
-  background: radial-gradient(circle, #ffffff 30%, #90caf9 100%);
+  background: radial-gradient(circle, #e3f2fd 35%, #2196f3 100%);
   border-radius: 50%;
   box-shadow: 0 0 12px #ffffff, 0 0 20px #42a5f5;
   animation: snowFall3D 6s linear infinite;
