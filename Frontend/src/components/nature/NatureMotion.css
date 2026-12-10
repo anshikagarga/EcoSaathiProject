@@ -3,7 +3,7 @@
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  z-index: 0;
+  z-index: 40;
   perspective: 900px;
   --mouse-x: 0px;
   --mouse-y: 0px;
@@ -11,38 +11,39 @@
 
 .nature-sunlight {
   position: absolute;
-  top: -15%;
-  right: -10%;
-  width: 65vw;
-  height: 65vw;
-  background: radial-gradient(circle, rgba(165, 214, 167, 0.24) 0%, rgba(255, 248, 225, 0.08) 45%, transparent 72%);
-  filter: blur(28px);
-  transform: translate3d(calc(var(--mouse-x) * -0.4), calc(var(--mouse-y) * -0.4), 0);
-  transition: transform 0.25s ease-out;
+  top: -12%;
+  right: -8%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(129, 199, 132, 0.28) 0%, rgba(255, 248, 225, 0.1) 48%, transparent 72%);
+  filter: blur(26px);
+  transform: translate3d(calc(var(--mouse-x) * -0.5), calc(var(--mouse-y) * -0.5), 0);
+  transition: transform 0.2s ease-out;
 }
 
 .nature-3d-canopy {
   position: absolute;
   inset: 0;
-  transform: translate3d(calc(var(--mouse-x) * 0.55), calc(var(--mouse-y) * 0.45), 0);
-  transition: transform 0.2s ease-out;
+  transform: translate3d(calc(var(--mouse-x) * 0.7), calc(var(--mouse-y) * 0.5), 0);
+  transition: transform 0.18s ease-out;
 }
 
 .nature-tree {
   position: absolute;
-  bottom: -10px;
-  width: 240px;
-  height: 320px;
-  animation: ecoTreeSway 7s ease-in-out infinite alternate;
+  bottom: -12px;
+  width: 260px;
+  height: 340px;
+  animation: ecoTreeSway 6s ease-in-out infinite alternate;
   transform-origin: bottom center;
+  opacity: 0.9;
 }
 
-.nature-tree--left { left: -30px; }
-.nature-tree--right { right: -30px; animation-delay: 2s; }
+.nature-tree--left { left: -24px; }
+.nature-tree--right { right: -24px; animation-delay: 1.5s; }
 
 @keyframes ecoTreeSway {
-  0% { transform: rotate(-1.8deg) scale(1); }
-  100% { transform: rotate(2.2deg) scale(1.02); }
+  0% { transform: rotate(-2.5deg) scale(1); }
+  100% { transform: rotate(2.8deg) scale(1.03); }
 }
 
 .nature-particle {
@@ -53,64 +54,67 @@
   will-change: transform, opacity;
 }
 
-.nature-depth-1 { transform: translate3d(calc(var(--mouse-x) * 0.3), calc(var(--mouse-y) * 0.3), 0); }
-.nature-depth-2 { transform: translate3d(calc(var(--mouse-x) * 0.7), calc(var(--mouse-y) * 0.7), 30px); }
-.nature-depth-3 { transform: translate3d(calc(var(--mouse-x) * 1.1), calc(var(--mouse-y) * 1.1), 60px); }
+.nature-depth-1 { transform: translate3d(calc(var(--mouse-x) * 0.4), calc(var(--mouse-y) * 0.4), 0); }
+.nature-depth-2 { transform: translate3d(calc(var(--mouse-x) * 0.9), calc(var(--mouse-y) * 0.9), 35px); }
+.nature-depth-3 { transform: translate3d(calc(var(--mouse-x) * 1.4), calc(var(--mouse-y) * 1.4), 70px); }
 
 .nature-motion--leaves .nature-particle {
-  color: rgba(56, 142, 60, 0.42);
-  animation: ecoFloatLeaf var(--nm-duration, 14s) ease-in-out var(--nm-delay, 0s) infinite alternate;
+  color: rgba(46, 125, 50, 0.65);
+  filter: drop-shadow(0 4px 6px rgba(27, 94, 32, 0.25));
+  animation: ecoFloatLeaf var(--nm-duration, 10s) ease-in-out var(--nm-delay, 0s) infinite alternate;
 }
 
 .nature-motion--petals .nature-particle {
-  color: rgba(129, 199, 132, 0.55);
-  animation: ecoFloatLeaf var(--nm-duration, 12s) ease-in-out var(--nm-delay, 0s) infinite alternate;
+  color: rgba(76, 175, 80, 0.72);
+  filter: drop-shadow(0 4px 6px rgba(56, 142, 60, 0.25));
+  animation: ecoFloatLeaf var(--nm-duration, 9s) ease-in-out var(--nm-delay, 0s) infinite alternate;
 }
 
 @keyframes ecoFloatLeaf {
   0% { transform: translate3d(0, 0, 0) rotate(var(--nm-rotate, 0deg)); }
-  50% { transform: translate3d(26px, -24px, 25px) rotate(calc(var(--nm-rotate, 0deg) + 35deg)); }
-  100% { transform: translate3d(-18px, 18px, 0) rotate(calc(var(--nm-rotate, 0deg) - 25deg)); }
+  50% { transform: translate3d(32px, -28px, 30px) rotate(calc(var(--nm-rotate, 0deg) + 45deg)); }
+  100% { transform: translate3d(-24px, 24px, 0) rotate(calc(var(--nm-rotate, 0deg) - 35deg)); }
 }
 
 .nature-motion--rain .nature-particle {
-  background: linear-gradient(to bottom, rgba(56, 142, 60, 0.05), rgba(33, 150, 243, 0.55));
+  width: 2.5px !important;
+  background: linear-gradient(to bottom, rgba(33, 150, 243, 0.1), rgba(25, 118, 210, 0.85));
   border-radius: 999px;
-  animation: ecoRainFall var(--nm-duration, 1.5s) linear var(--nm-delay, 0s) infinite;
+  animation: ecoRainFall var(--nm-duration, 1.3s) linear var(--nm-delay, 0s) infinite;
 }
 
 @keyframes ecoRainFall {
   0% { transform: translate3d(0, -10vh, 0) rotate(12deg); opacity: 0; }
-  15% { opacity: 0.85; }
-  85% { opacity: 0.85; }
-  100% { transform: translate3d(-45px, 112vh, 0) rotate(12deg); opacity: 0; }
+  15% { opacity: 0.95; }
+  85% { opacity: 0.95; }
+  100% { transform: translate3d(-55px, 112vh, 0) rotate(12deg); opacity: 0; }
 }
 
 .nature-motion--snow .nature-particle {
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(187, 222, 251, 0.7) 70%, transparent 100%);
+  background: radial-gradient(circle, #ffffff 0%, #bbdefb 75%, transparent 100%);
   border-radius: 50%;
-  box-shadow: 0 0 8px rgba(144, 202, 249, 0.6);
-  animation: ecoSnowFall var(--nm-duration, 7s) linear var(--nm-delay, 0s) infinite;
+  box-shadow: 0 0 10px rgba(100, 181, 246, 0.85);
+  animation: ecoSnowFall var(--nm-duration, 6s) linear var(--nm-delay, 0s) infinite;
 }
 
 @keyframes ecoSnowFall {
   0% { transform: translate3d(0, -10vh, 0); opacity: 0; }
-  15% { opacity: 0.9; }
-  50% { transform: translate3d(28px, 50vh, 20px); }
-  85% { opacity: 0.9; }
-  100% { transform: translate3d(-22px, 110vh, 0); opacity: 0; }
+  15% { opacity: 0.95; }
+  50% { transform: translate3d(35px, 50vh, 25px); }
+  85% { opacity: 0.95; }
+  100% { transform: translate3d(-28px, 110vh, 0); opacity: 0; }
 }
 
 .nature-motion--fireflies .nature-particle,
 .nature-motion--gold .nature-particle {
-  background: radial-gradient(circle, rgba(255, 238, 88, 0.95) 0%, rgba(139, 195, 74, 0.5) 60%, transparent 100%);
+  background: radial-gradient(circle, #ffee58 0%, #9ccc65 65%, transparent 100%);
   border-radius: 50%;
-  box-shadow: 0 0 12px rgba(255, 235, 59, 0.75);
-  animation: ecoFirefly var(--nm-duration, 9s) ease-in-out var(--nm-delay, 0s) infinite alternate;
+  box-shadow: 0 0 14px rgba(255, 235, 59, 0.9);
+  animation: ecoFirefly var(--nm-duration, 8s) ease-in-out var(--nm-delay, 0s) infinite alternate;
 }
 
 @keyframes ecoFirefly {
-  0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0.35; }
-  50% { transform: translate3d(30px, -35px, 30px) scale(1.25); opacity: 1; }
-  100% { transform: translate3d(-25px, 20px, 0) scale(0.9); opacity: 0.45; }
+  0% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0.45; }
+  50% { transform: translate3d(34px, -38px, 35px) scale(1.3); opacity: 1; }
+  100% { transform: translate3d(-28px, 24px, 0) scale(0.95); opacity: 0.55; }
 }
