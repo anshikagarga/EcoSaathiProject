@@ -1,6 +1,7 @@
+
 /* =========================================
    ECOSAATHI - HERO SECTION
-   Phase 1 | Track A | Stage A2
+   Phase 1 | Hero Image Fix
    Nature Inspired Design
 ========================================= */
 
@@ -25,7 +26,9 @@
     overflow: hidden;
 }
 
-/* PARALLAX BACKGROUND LAYER */
+/* ==============================
+   PARALLAX BACKGROUND
+================================ */
 
 .hero-bg {
     position: absolute;
@@ -40,7 +43,9 @@
     will-change: transform;
 }
 
-/* CINEMATIC DARK GREEN OVERLAY */
+/* ==============================
+   DARK OVERLAY
+================================ */
 
 .hero-overlay {
     position: absolute;
@@ -137,8 +142,6 @@
     margin-bottom: 2rem;
 }
 
-/* HERO TAGLINE */
-
 .hero-description .hero-tagline {
     display: block;
 
@@ -150,8 +153,6 @@
     line-height: 1.6;
     letter-spacing: -0.3px;
 }
-
-/* SUPPORTING TEXT */
 
 .hero-description .hero-supporting-text {
     display: block;
@@ -284,74 +285,25 @@
 }
 
 /* ==============================
-   ROBOT PLACEHOLDERS
+   HERO ROBOT IMAGE
 ================================ */
 
-.robot-placeholder {
-    position: absolute;
+.hero-robot-image {
+    position: relative;
+    z-index: 2;
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    display: block;
 
-    width: 180px;
-    height: 200px;
+    width: 100%;
+    max-width: 480px;
 
-    border-radius: 40px;
+    height: auto;
+    max-height: 450px;
 
-    background: rgba(250, 250, 245, 0.92);
+    object-fit: contain;
+    object-position: center;
 
-    border: 1px solid rgba(255, 255, 255, 0.9);
-
-    box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.16),
-        0 5px 15px rgba(0, 0, 0, 0.06);
-
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-
-    animation: float 4s ease-in-out infinite;
-    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
-}
-
-.robot-placeholder span {
-    font-size: 4rem;
-}
-
-.robot-placeholder p {
-    color: var(--color-forest);
-
-    font-size: var(--text-sm);
-    font-weight: 600;
-}
-
-.robot-one {
-    left: 12%;
-    top: 15%;
-}
-
-.robot-two {
-    right: 8%;
-    bottom: 12%;
-
-    background: rgba(244, 246, 233, 0.94);
-
-    animation-delay: 1s;
-}
-
-/* ==============================
-   FLOATING ANIMATION
-================================ */
-
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-15px);
-    }
+    margin-inline: auto;
 }
 
 /* ==============================
@@ -360,10 +312,13 @@
 
 .hero-orbit {
     position: absolute;
+    z-index: 0;
 
     border: 1px solid rgba(225, 241, 195, 0.30);
 
     border-radius: 50%;
+
+    pointer-events: none;
 }
 
 .orbit-one {
@@ -404,9 +359,23 @@
         font-size: clamp(2.8rem, 5vw, 3.8rem);
     }
 
-    .robot-placeholder {
-        width: 140px;
-        height: 160px;
+    .hero-visual {
+        min-height: 380px;
+    }
+
+    .hero-robot-image {
+        max-width: 100%;
+        max-height: 380px;
+    }
+
+    .orbit-one {
+        width: 280px;
+        height: 280px;
+    }
+
+    .orbit-two {
+        width: 350px;
+        height: 350px;
     }
 }
 
@@ -466,13 +435,10 @@
         min-height: 350px;
     }
 
-    .robot-placeholder {
-        width: 130px;
-        height: 150px;
-    }
-
-    .robot-placeholder span {
-        font-size: 3rem;
+    .hero-robot-image {
+        width: 100%;
+        max-width: 400px;
+        max-height: 350px;
     }
 
     .orbit-one {
@@ -526,9 +492,19 @@
         min-height: 300px;
     }
 
-    .robot-placeholder {
-        width: 115px;
-        height: 135px;
+    .hero-robot-image {
+        max-width: 100%;
+        max-height: 300px;
+    }
+
+    .orbit-one {
+        width: 220px;
+        height: 220px;
+    }
+
+    .orbit-two {
+        width: 270px;
+        height: 270px;
     }
 }
 
@@ -541,11 +517,6 @@
     .hero-bg {
         inset: 0;
         will-change: auto;
-    }
-
-    .robot-placeholder {
-        animation: none;
-        transition: none;
     }
 
     .hero-primary,
