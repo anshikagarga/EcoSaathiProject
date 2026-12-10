@@ -224,3 +224,8 @@
     flex-direction: column;
   }
 }
+
+.eco-rewards-page,
+main:has([class*="rewards"]) {
+  background: linear-gradient(135deg, #fefce8 0%, #dcfce7 50%, #fef9c3 100%) !important;
+}
