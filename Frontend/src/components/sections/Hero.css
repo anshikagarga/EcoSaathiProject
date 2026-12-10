@@ -531,3 +531,6 @@ section[class*="hero"] {
   background: linear-gradient(135deg, #0b2e1e 0%, #14532d 55%, #166534 100%) !important;
   color: #ffffff !important;
 }
+
+.hero { background: linear-gradient(135deg, #0b2e1e 0%, #14532d 55%, #166534 100%) !important; color: #ffffff !important; }
+
