@@ -406,3 +406,12 @@ main:has(.nature-category-card) {
   background: transparent !important;
   background-image: none !important;
 }
+
+/* Clean Sky Blue & Mint background for Explore Nature without changing any fonts or buttons */
+.eco-explore-page {
+  background: linear-gradient(180deg, #bae6fd 0%, #dcfce7 52%, #e0f2fe 100%) !important;
+}
+.eco-explore-hero {
+  background: transparent !important;
+  background-image: none !important;
+}
