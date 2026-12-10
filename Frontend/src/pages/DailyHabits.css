@@ -1,22 +1,36 @@
 
 /* =========================================
-   ECOSAATHI — DAILY HABITS PAGE INTRO
-   "Your Green Journey" Header
-   ========================================= */
+   ECOSAATHI — DAILY HABITS PAGE
+   Complete Responsive Styling
+========================================= */
 
 .habits-page {
   width: 100%;
-  background-color: var(--color-background);
+  min-height: 100vh;
+  background: #f5f7ef;
+  color: #294b35;
+  position: relative;
 }
 
+/* =========================================
+   PAGE INTRO
+========================================= */
+
 .habits-page-intro {
-  padding: clamp(3rem, 6vw, 4.75rem) 1.5rem clamp(2.25rem, 4vw, 3.25rem);
-  background: var(--gradient-dreamy);
-  border-bottom: 1px solid var(--color-border-soft);
+  position: relative;
+  isolation: isolate;
+  padding: clamp(3rem, 6vw, 4.75rem) 1.5rem
+    clamp(2.25rem, 4vw, 3.25rem);
+  background:
+    radial-gradient(circle at 10% 15%, rgba(180, 207, 157, 0.25), transparent 30%),
+    linear-gradient(135deg, #f2f6e9, #e8f1e5 55%, #f8f2e8);
+  border-bottom: 1px solid #dce7d5;
   text-align: center;
 }
 
 .habits-page-intro-content {
+  position: relative;
+  z-index: 5;
   width: min(100%, 760px);
   margin-inline: auto;
   display: flex;
@@ -26,52 +40,56 @@
 }
 
 .habits-page-tag {
+  position: relative;
+  z-index: 6;
   letter-spacing: 0.08em;
 }
 
 .habits-page-intro-content h1 {
+  position: relative;
+  z-index: 5;
   font-family: var(--font-heading);
   font-size: clamp(2.1rem, 4.5vw, 3.4rem);
   font-weight: 800;
-  color: var(--color-forest-deep);
+  color: #244c32;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
 .habits-page-intro-content h1 span {
-  color: var(--color-forest);
+  color: #648c4e;
 }
 
 .habits-page-intro-content p {
+  position: relative;
+  z-index: 5;
   max-width: 620px;
   font-size: clamp(1rem, 1.4vw, 1.125rem);
-  color: var(--color-text-secondary);
+  color: #596b59;
   line-height: 1.7;
 }
 
+/* =========================================
+   DAILY HABITS TRACKER
+========================================= */
+
 .habits-tracker-section {
+  position: relative;
+  z-index: 2;
   padding-top: clamp(2.5rem, 5vw, 4rem);
+  overflow: visible;
 }
 
 .habits-section-heading {
+  position: relative;
+  z-index: 3;
   width: min(100% - 3rem, var(--container-width));
   margin-inline: auto;
   margin-bottom: var(--space-6);
 }
 
-@media (max-width: 640px) {
-  .habits-page-intro {
-    padding: 2.5rem 1rem 2rem;
-  }
-
-  .habits-section-heading {
-    width: min(100% - 2rem, var(--container-width));
-  }
-}
-
 /* =========================================
-   ECOSAATHI — MY GREEN JOURNEY
-   Premium Nature Inspired Analytics
+   ANALYTICS MAIN BACKGROUND
 ========================================= */
 
 .habits-analytics {
@@ -80,9 +98,10 @@
   overflow: hidden;
   padding: clamp(3rem, 6vw, 5rem) 1.5rem;
   background:
-    radial-gradient(ellipse at 5% 10%, rgba(151, 190, 124, 0.18), transparent 30%),
-    radial-gradient(ellipse at 95% 80%, rgba(178, 205, 145, 0.13), transparent 32%),
-    linear-gradient(135deg, #153c2b 0%, #204c35 55%, #315c3b 100%);
+    radial-gradient(ellipse at 5% 10%, rgba(151, 190, 124, 0.20), transparent 30%),
+    radial-gradient(ellipse at 95% 80%, rgba(135, 194, 195, 0.18), transparent 32%),
+    radial-gradient(ellipse at 50% 100%, rgba(239, 211, 174, 0.20), transparent 35%),
+    linear-gradient(135deg, #f1f5e9 0%, #e8f1e5 50%, #f7f2e7 100%);
 }
 
 .habits-analytics::before,
@@ -92,7 +111,7 @@
   z-index: -1;
   width: 300px;
   height: 300px;
-  border: 1px solid rgba(220, 240, 202, 0.08);
+  border: 1px solid rgba(86, 125, 75, 0.12);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -109,6 +128,7 @@
 
 .habits-analytics-inner {
   position: relative;
+  z-index: 1;
   width: min(100%, var(--container-width, 1200px));
   margin-inline: auto;
 }
@@ -118,6 +138,8 @@
 ========================================= */
 
 .habits-analytics-header {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -128,7 +150,7 @@
 .habits-analytics-eyebrow {
   display: inline-block;
   margin-bottom: 0.8rem;
-  color: #c8dda9;
+  color: #64864f;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.19em;
@@ -136,7 +158,7 @@
 
 .habits-analytics-header h2 {
   margin: 0 0 0.65rem;
-  color: #fff;
+  color: #244c32;
   font-family: var(--font-heading);
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 800;
@@ -146,7 +168,7 @@
 .habits-analytics-header p {
   max-width: 590px;
   margin: 0;
-  color: rgba(255, 255, 255, 0.72);
+  color: #5c705d;
   font-size: 0.95rem;
   line-height: 1.8;
 }
@@ -155,9 +177,10 @@
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  color: #c5dda7;
+  color: #789b61;
   font-size: 1.5rem;
   opacity: 0.8;
+  pointer-events: none;
 }
 
 .habits-header-decoration span:nth-child(2) {
@@ -170,6 +193,7 @@
 
 .habits-growth-hero {
   position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -178,17 +202,17 @@
   padding: clamp(1.5rem, 4vw, 2.7rem);
   margin-bottom: 1.4rem;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 25px;
   background:
-    radial-gradient(circle at 85% 50%, rgba(183, 211, 145, 0.19), transparent 30%),
+    radial-gradient(circle at 85% 50%, rgba(183, 211, 145, 0.2), transparent 30%),
     linear-gradient(110deg, #315f40, #3e714b 65%, #527d55);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 15px 35px rgba(45, 75, 45, 0.13);
 }
 
 .habits-growth-copy {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   max-width: 620px;
 }
 
@@ -212,7 +236,7 @@
 .habits-growth-copy > p {
   max-width: 500px;
   margin: 0;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.9);
   font-size: 0.91rem;
   line-height: 1.8;
 }
@@ -234,7 +258,7 @@
 
 .habits-progress-orbit {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: grid;
   flex-shrink: 0;
   width: 155px;
@@ -242,7 +266,7 @@
   place-items: center;
   padding: 10px;
   border-radius: 50%;
-  box-shadow: 0 0 35px rgba(210, 239, 174, 0.13);
+  box-shadow: 0 0 35px rgba(210, 239, 174, 0.18);
 }
 
 .habits-progress-orbit-inner {
@@ -252,7 +276,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 5px solid rgba(255, 255, 255, 0.11);
+  border: 5px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
   background: #315f40;
 }
@@ -273,6 +297,7 @@
 
 .habits-hero-leaf {
   position: absolute;
+  z-index: 1;
   color: rgba(235, 246, 213, 0.15);
   pointer-events: none;
 }
@@ -290,7 +315,7 @@
 }
 
 /* =========================================
-   FLOATING STATISTICS
+   STATISTICS CARDS
 ========================================= */
 
 .habits-stat-grid {
@@ -306,15 +331,15 @@
   min-height: 175px;
   padding: 1.25rem;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 19px;
-  box-shadow: 0 9px 24px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 9px 24px rgba(45, 75, 45, 0.09);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .habits-stat-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.17);
+  box-shadow: 0 15px 30px rgba(45, 75, 45, 0.14);
 }
 
 .stat-sage {
@@ -347,12 +372,12 @@
   height: 39px;
   place-items: center;
   border-radius: 13px;
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.72);
   font-size: 1.25rem;
 }
 
 .habits-stat-label {
-  color: #6a806a;
+  color: #536c52;
   font-size: 0.63rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -360,7 +385,7 @@
 
 .habits-stat-card h3 {
   margin: 0 0 0.45rem;
-  color: #526650;
+  color: #405a40;
   font-size: 0.82rem;
   font-weight: 700;
 }
@@ -375,7 +400,7 @@
 }
 
 .habits-stat-value span {
-  color: #71866e;
+  color: #60795c;
   font-size: 0.95rem;
   font-weight: 600;
 }
@@ -383,19 +408,17 @@
 .habits-stat-card small {
   display: block;
   margin-top: 0.6rem;
-  color: #71806e;
+  color: #566b55;
   font-size: 0.7rem;
   line-height: 1.5;
 }
-
-/* Mini progress */
 
 .habits-mini-progress {
   height: 6px;
   margin-top: 0.8rem;
   overflow: hidden;
   border-radius: 20px;
-  background: rgba(61, 100, 57, 0.14);
+  background: rgba(61, 100, 57, 0.16);
 }
 
 .habits-mini-progress span {
@@ -406,22 +429,24 @@
   transition: width 0.5s ease;
 }
 
-/* Compact fallback in streak card */
+/* =========================================
+   FALLBACK TEXT
+========================================= */
 
 .habits-stat-card .habits-unavailable {
   max-width: 100%;
   margin: 0.5rem 0 0;
   padding: 0.55rem 0.65rem;
   border-radius: 9px;
-  background: rgba(255, 255, 255, 0.55);
-  color: #647360;
+  background: rgba(255, 255, 255, 0.75);
+  color: #526650;
   font-size: 0.68rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 /* =========================================
-   SECTION COMMON HEADINGS
+   COMMON SECTION HEADINGS
 ========================================= */
 
 .habits-section-title,
@@ -436,7 +461,7 @@
 .habits-weekly-heading > div:first-child > span {
   display: inline-block;
   margin-bottom: 0.55rem;
-  color: #b8d49c;
+  color: #527b45;
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -445,7 +470,7 @@
 .habits-section-title h3,
 .habits-weekly-heading h3 {
   margin: 0 0 0.5rem;
-  color: #fff;
+  color: #244c32;
   font-family: var(--font-heading);
   font-size: clamp(1.35rem, 2.5vw, 1.8rem);
   font-weight: 800;
@@ -454,7 +479,7 @@
 .habits-section-title p,
 .habits-weekly-heading p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.68);
+  color: #586b59;
   font-size: 0.85rem;
   line-height: 1.7;
 }
@@ -465,9 +490,9 @@
   height: 58px;
   flex-shrink: 0;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid #dce8d5;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
+  background: #edf4e8;
   font-size: 1.8rem;
 }
 
@@ -477,12 +502,13 @@
 
 .habits-impact-section {
   position: relative;
+  z-index: 1;
   padding: 1.8rem;
   margin-bottom: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid #dce8d5;
   border-radius: 23px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035));
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 12px 30px rgba(45, 75, 45, 0.07);
 }
 
 .habits-impact-section .habits-section-title {
@@ -504,14 +530,14 @@
   justify-content: space-between;
   padding: 1.25rem;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 17px;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .habits-impact-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 12px 25px rgba(45, 75, 45, 0.12);
 }
 
 .impact-co2 {
@@ -532,7 +558,7 @@
   height: 43px;
   place-items: center;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.75);
   font-size: 1.4rem;
 }
 
@@ -558,28 +584,26 @@
 .habits-impact-card > div > span {
   display: block;
   margin-top: 0.35rem;
-  color: #6a806c;
+  color: #526b54;
   font-size: 0.78rem;
 }
 
 .impact-bottom-label {
   display: inline-block;
   margin-top: 1rem;
-  color: #6a806c;
+  color: #526b54;
   font-size: 0.62rem;
   font-weight: 800;
   letter-spacing: 0.14em;
 }
 
-/* Environmental impact fallback */
-
 .habits-impact-section > .habits-unavailable {
   padding: 1rem 1.2rem;
   margin: 0;
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  border: 1px solid #dce8d5;
   border-radius: 13px;
-  background: rgba(255, 255, 255, 0.07);
-  color: rgba(255, 255, 255, 0.78);
+  background: #f1f6ed;
+  color: #526650;
   font-size: 0.82rem;
   line-height: 1.7;
   overflow-wrap: anywhere;
@@ -590,13 +614,13 @@
 ========================================= */
 
 .habits-weekly-section {
+  position: relative;
+  z-index: 1;
   padding: 1.8rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid #dce8d5;
   border-radius: 23px;
-  background:
-    radial-gradient(circle at 95% 0%, rgba(172, 201, 142, 0.09), transparent 30%),
-    rgba(255, 255, 255, 0.075);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 12px 30px rgba(45, 75, 45, 0.07);
 }
 
 .habits-weekly-heading {
@@ -610,19 +634,19 @@
   align-items: center;
   justify-content: center;
   padding: 0.8rem 1.1rem;
-  border: 1px solid rgba(204, 225, 179, 0.18);
+  border: 1px solid #d4e4c9;
   border-radius: 15px;
-  background: rgba(192, 222, 161, 0.1);
+  background: #eaf2e3;
 }
 
 .habits-week-total strong {
-  color: #d7edb8;
+  color: #315f3b;
   font-size: 1.9rem;
   font-weight: 800;
 }
 
 .habits-week-total span {
-  color: rgba(255, 255, 255, 0.72);
+  color: #586b59;
   font-size: 0.68rem;
   text-align: center;
 }
@@ -632,7 +656,7 @@
   height: 280px;
   padding: 0.8rem 0.5rem 0;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.045);
+  background: #f5f8f1;
 }
 
 .habits-chart .recharts-wrapper {
@@ -640,12 +664,12 @@
 }
 
 .habits-chart .recharts-cartesian-grid-horizontal line {
-  stroke: rgba(225, 240, 213, 0.13);
+  stroke: #dce7d7;
 }
 
 .habits-chart .recharts-xAxis .recharts-cartesian-axis-tick-value,
 .habits-chart .recharts-yAxis .recharts-cartesian-axis-tick-value {
-  fill: #c8d9c0;
+  fill: #526650;
   font-size: 11px;
 }
 
@@ -657,8 +681,8 @@
   padding: 0.8rem 1rem;
   margin: 0 0 1rem;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.07);
-  color: #d6e5cc;
+  background: #edf3e8;
+  color: #526650;
   font-size: 0.82rem;
   line-height: 1.6;
 }
@@ -669,9 +693,9 @@
   gap: 0.85rem;
   padding: 1rem 1.2rem;
   margin-top: 1.2rem;
-  border: 1px solid rgba(211, 232, 189, 0.12);
+  border: 1px solid #dce8d5;
   border-radius: 14px;
-  background: rgba(190, 220, 162, 0.08);
+  background: #edf4e8;
 }
 
 .habits-week-insight > span {
@@ -681,13 +705,13 @@
 
 .habits-week-insight p {
   margin: 0;
-  color: #d6e5cc;
+  color: #526650;
   font-size: 0.8rem;
   line-height: 1.7;
 }
 
 /* =========================================
-   DASHBOARD FOOTER
+   FOOTER
 ========================================= */
 
 .habits-analytics-footer {
@@ -696,15 +720,24 @@
   justify-content: center;
   gap: 0.7rem;
   padding-top: 2rem;
-  color: rgba(255, 255, 255, 0.67);
+  color: #586b59;
   font-size: 0.8rem;
   letter-spacing: 0.03em;
   text-align: center;
 }
 
 .habits-analytics-footer span {
-  color: #c4dda4;
+  color: #648c4e;
   font-size: 1.15rem;
+}
+
+/* =========================================
+   NATURE MOTION LAYER
+   Background animations should not hide text.
+========================================= */
+
+.habits-page > :first-child {
+  pointer-events: none;
 }
 
 /* =========================================
@@ -730,6 +763,14 @@
 ========================================= */
 
 @media (max-width: 640px) {
+  .habits-page-intro {
+    padding: 2.5rem 1rem 2rem;
+  }
+
+  .habits-section-heading {
+    width: min(100% - 2rem, var(--container-width));
+  }
+
   .habits-analytics {
     padding: 3rem 1rem;
   }
@@ -940,3 +981,4 @@
     transform: none;
   }
 }
+
