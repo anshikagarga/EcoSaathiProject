@@ -1,12 +1,14 @@
 ﻿import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { UserPlus, Eye, EyeOff, User, Mail, Lock } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import { ScrollReveal } from '../components/ui/ScrollReveal';
 import NatureMotion from '../components/nature/NatureMotion';
 import './Register.css';
 
 const Register = () => {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [formData, setFormData] = useState({ name: '', email: '', password: '', confirmPassword: '' });
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -47,10 +49,9 @@ const Register = () => {
       if (!res.ok) {
         setErrors({ email: data.message || 'Registration failed' });
       } else {
-        localStorage.setItem('ecosaathi_token', data.token);
-        localStorage.setItem('ecosaathi_user', JSON.stringify(data.user));
+        login(data.token, data.user);
         setMessage('Account created successfully! Redirecting to dashboard...');
-        setTimeout(() => navigate('/dashboard'), 1200);
+        setTimeout(() => navigate('/dashboard', { replace: true }), 800);
       }
     } catch (err) {
       setErrors({ email: 'Backend server not running on port 5000.' });
@@ -63,56 +64,56 @@ const Register = () => {
     <>
       <NatureMotion preset="register" />
       <ScrollReveal className="eco-auth-card eco-register-card" variant="fade-up" amount="some">
-      <div className="eco-auth-badge" aria-hidden="true"><UserPlus size={24} /></div>
-      <h1>Join EcoSaathi</h1>
-      <p className="eco-register-description">Start your journey towards a greener and more sustainable lifestyle.</p>
-      <form className="eco-register-form" onSubmit={handleSubmit} noValidate>
-        <div className="eco-register-field">
-          <label htmlFor="register-name">Full Name</label>
-          <div className="eco-register-input-wrapper">
-            <User size={18} />
-            <input type="text" id="register-name" name="name" placeholder="Enter your full name" value={formData.name} onChange={handleChange} />
+        <div className="eco-auth-badge" aria-hidden="true"><UserPlus size={24} /></div>
+        <h1>Join EcoSaathi</h1>
+        <p className="eco-register-description">Start your journey towards a greener and more sustainable lifestyle.</p>
+        <form className="eco-register-form" onSubmit={handleSubmit} noValidate>
+          <div className="eco-register-field">
+            <label htmlFor="register-name">Full Name</label>
+            <div className="eco-register-input-wrapper">
+              <User size={18} />
+              <input type="text" id="register-name" name="name" placeholder="Enter your full name" value={formData.name} onChange={handleChange} />
+            </div>
+            {errors.name && <span className="eco-register-error">{errors.name}</span>}
           </div>
-          {errors.name && <span className="eco-register-error">{errors.name}</span>}
-        </div>
-        <div className="eco-register-field">
-          <label htmlFor="register-email">Email Address</label>
-          <div className="eco-register-input-wrapper">
-            <Mail size={18} />
-            <input type="email" id="register-email" name="email" placeholder="Enter your email" value={formData.email} onChange={handleChange} />
+          <div className="eco-register-field">
+            <label htmlFor="register-email">Email Address</label>
+            <div className="eco-register-input-wrapper">
+              <Mail size={18} />
+              <input type="email" id="register-email" name="email" placeholder="Enter your email" value={formData.email} onChange={handleChange} />
+            </div>
+            {errors.email && <span className="eco-register-error">{errors.email}</span>}
           </div>
-          {errors.email && <span className="eco-register-error">{errors.email}</span>}
-        </div>
-        <div className="eco-register-field">
-          <label htmlFor="register-password">Password</label>
-          <div className="eco-register-input-wrapper">
-            <Lock size={18} />
-            <input type={showPassword ? 'text' : 'password'} id="register-password" name="password" placeholder="Create a password" value={formData.password} onChange={handleChange} />
-            <button type="button" className="eco-register-toggle" onClick={() => setShowPassword(!showPassword)}>
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-            </button>
+          <div className="eco-register-field">
+            <label htmlFor="register-password">Password</label>
+            <div className="eco-register-input-wrapper">
+              <Lock size={18} />
+              <input type={showPassword ? 'text' : 'password'} id="register-password" name="password" placeholder="Create a password" value={formData.password} onChange={handleChange} />
+              <button type="button" className="eco-register-toggle" onClick={() => setShowPassword(!showPassword)}>
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
+            {errors.password && <span className="eco-register-error">{errors.password}</span>}
           </div>
-          {errors.password && <span className="eco-register-error">{errors.password}</span>}
-        </div>
-        <div className="eco-register-field">
-          <label htmlFor="register-confirm-password">Confirm Password</label>
-          <div className="eco-register-input-wrapper">
-            <Lock size={18} />
-            <input type={showConfirmPassword ? 'text' : 'password'} id="register-confirm-password" name="confirmPassword" placeholder="Confirm your password" value={formData.confirmPassword} onChange={handleChange} />
-            <button type="button" className="eco-register-toggle" onClick={() => setShowConfirmPassword(!showConfirmPassword)}>
-              {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-            </button>
+          <div className="eco-register-field">
+            <label htmlFor="register-confirm-password">Confirm Password</label>
+            <div className="eco-register-input-wrapper">
+              <Lock size={18} />
+              <input type={showConfirmPassword ? 'text' : 'password'} id="register-confirm-password" name="confirmPassword" placeholder="Confirm your password" value={formData.confirmPassword} onChange={handleChange} />
+              <button type="button" className="eco-register-toggle" onClick={() => setShowConfirmPassword(!showConfirmPassword)}>
+                {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
+            {errors.confirmPassword && <span className="eco-register-error">{errors.confirmPassword}</span>}
           </div>
-          {errors.confirmPassword && <span className="eco-register-error">{errors.confirmPassword}</span>}
-        </div>
-        {message && <div className="eco-register-success" role="status">{message}</div>}
-        <button type="submit" className="eco-register-submit" disabled={loading}>
-          {loading ? 'Creating Account...' : 'Create Account'} <UserPlus size={18} />
-        </button>
-      </form>
-      <div className="eco-register-login">Already have an account? <Link to="/login">Login</Link></div>
-      <Link to="/" className="eco-register-home">Return to Home</Link>
-    </ScrollReveal>
+          {message && <div className="eco-register-success" role="status">{message}</div>}
+          <button type="submit" className="eco-register-submit" disabled={loading}>
+            {loading ? 'Creating Account...' : 'Create Account'} <UserPlus size={18} />
+          </button>
+        </form>
+        <div className="eco-register-login">Already have an account? <Link to="/login">Login</Link></div>
+        <Link to="/" className="eco-register-home">Return to Home</Link>
+      </ScrollReveal>
     </>
   );
 };
