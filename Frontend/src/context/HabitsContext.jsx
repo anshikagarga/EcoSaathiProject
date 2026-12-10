@@ -42,16 +42,25 @@ export const HabitsProvider = ({ children }) => {
   const [habitStore, setHabitStore] = useState(readHabitStore);
   const [today, setToday] = useState(getTodayKey);
   const [loadedFromBackend, setLoadedFromBackend] = useState(false);
+  const [backendConnected, setBackendConnected] = useState(false);
+  const [impactStats, setImpactStats] = useState({
+    currentStreak: 1,
+    longestStreak: 1,
+    co2SavedKg: 0,
+    waterSavedLiters: 0,
+    plasticSavedGrams: 0,
+  });
 
   useEffect(() => {
     fetch('http://localhost:5000/api/habits')
       .then((res) => res.json())
       .then((resData) => {
+        setBackendConnected(true);
         if (resData && resData.data && Object.keys(resData.data).length > 0) {
           setHabitStore((prev) => ({ ...resData.data, ...prev }));
         }
       })
-      .catch(() => {})
+      .catch(() => setBackendConnected(false))
       .finally(() => setLoadedFromBackend(true));
   }, []);
 
@@ -70,13 +79,20 @@ export const HabitsProvider = ({ children }) => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ habitStore, totalCompleted, totalPoints }),
-    }).catch(() => {});
+    })
+      .then(() => setBackendConnected(true))
+      .catch(() => setBackendConnected(false));
 
     fetch('http://localhost:5000/api/impact/calculate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ habitStore }),
-    }).catch(() => {});
+    })
+      .then((res) => res.json())
+      .then((resData) => {
+        if (resData && resData.data) setImpactStats(resData.data);
+      })
+      .catch(() => {});
   }, [habitStore, loadedFromBackend]);
 
   const completedIds = habitStore[today] || [];
@@ -100,8 +116,18 @@ export const HabitsProvider = ({ children }) => {
   const totalPoints = totalCompleted * POINTS_PER_HABIT;
 
   const value = useMemo(() => ({
-    habitStore, completedIds, today, toggleHabit, resetToday, totalCompleted, totalPoints, pointsPerHabit: POINTS_PER_HABIT,
-  }), [habitStore, completedIds, today, toggleHabit, resetToday, totalCompleted, totalPoints]);
+    habitStore,
+    completedIds,
+    today,
+    toggleHabit,
+    resetToday,
+    totalCompleted,
+    totalPoints,
+    totalHabits: VALID_HABIT_IDS.size,
+    pointsPerHabit: POINTS_PER_HABIT,
+    impactStats,
+    backendConnected,
+  }), [habitStore, completedIds, today, toggleHabit, resetToday, totalCompleted, totalPoints, impactStats, backendConnected]);
 
   return <HabitsContext.Provider value={value}>{children}</HabitsContext.Provider>;
 };
