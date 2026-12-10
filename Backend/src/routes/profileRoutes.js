@@ -1,109 +1,379 @@
-﻿const express = require('express');
+﻿
+const express = require('express');
 const router = express.Router();
 
-let userProfile = {
-  name: 'EcoSaathi Member',
-  email: 'member@ecosaathi.com',
-  city: 'New Delhi',
-  primaryGoal: 'Reduce single-use plastic',
-  ecoGoal: 'Reduce single-use plastic',
-  bio: 'Building daily sustainable habits for a cleaner green India.'
-};
+const { protect } = require('../middleware/authMiddleware');
 
-let learnings = [];
-let natureTimes = [];
-let goals = [];
+const User = require('../models/User');
+const UserLearning = require('../models/UserLearning');
+const NatureTimeLog = require('../models/NatureTimeLog');
+const SustainabilityGoal = require('../models/SustainabilityGoal');
 
-// Main Profile GET, PUT & PATCH
-router.get('/', (req, res) => {
-  res.json({ status: 'success', data: userProfile, profile: userProfile });
-});
+// All profile routes require authentication
+router.use(protect);
 
-const updateProfileHandler = (req, res) => {
-  const { name, city, primaryGoal, ecoGoal, bio } = req.body;
-  if (name !== undefined) userProfile.name = name;
-  if (city !== undefined) userProfile.city = city;
-  if (primaryGoal !== undefined) {
-    userProfile.primaryGoal = primaryGoal;
-    userProfile.ecoGoal = primaryGoal;
+// ========================================
+// GET PROFILE
+// GET /api/profile
+// ========================================
+
+router.get('/', async (req, res, next) => {
+  try {
+    const user = await User.findById(req.user.id).select('-password');
+
+    if (!user) {
+      return res.status(404).json({
+        status: 'error',
+        message: 'User not found'
+      });
+    }
+
+    res.json({
+      status: 'success',
+      data: user
+    });
+
+  } catch (error) {
+    next(error);
   }
-  if (ecoGoal !== undefined) {
-    userProfile.ecoGoal = ecoGoal;
-    userProfile.primaryGoal = ecoGoal;
+});
+
+// ========================================
+// UPDATE PROFILE
+// PATCH /api/profile
+// ========================================
+
+router.patch('/', async (req, res, next) => {
+  try {
+    const { name, bio, city, ecoGoal } = req.body;
+
+    const updates = {};
+
+    if (typeof name === 'string' && name.trim()) {
+      updates.name = name.trim();
+    }
+
+    if (typeof bio === 'string') {
+      updates.bio = bio.trim().slice(0, 300);
+    }
+
+    if (typeof city === 'string') {
+      updates.city = city.trim().slice(0, 100);
+    }
+
+    if (typeof ecoGoal === 'string') {
+      updates.ecoGoal = ecoGoal.trim().slice(0, 200);
+    }
+
+    const user = await User.findByIdAndUpdate(
+      req.user.id,
+      updates,
+      {
+        new: true,
+        runValidators: true
+      }
+    ).select('-password');
+
+    if (!user) {
+      return res.status(404).json({
+        status: 'error',
+        message: 'User not found'
+      });
+    }
+
+    res.json({
+      status: 'success',
+      message: 'Profile updated successfully',
+      data: user
+    });
+
+  } catch (error) {
+    next(error);
   }
-  if (bio !== undefined) userProfile.bio = bio;
-
-  res.json({
-    status: 'success',
-    message: 'Profile updated successfully!',
-    data: userProfile,
-    profile: userProfile
-  });
-};
-
-router.put('/', updateProfileHandler);
-router.patch('/', updateProfileHandler);
-
-// My Learning Journey CRUD (/api/profile/learnings)
-router.get('/learnings', (req, res) => {
-  res.json({ status: 'success', data: learnings, learnings });
 });
 
-router.post('/learnings', (req, res) => {
-  const title = req.body.title || req.body.text || req.body.note || 'Eco Learning';
-  const item = { _id: Date.now().toString(), id: Date.now().toString(), title, text: title, createdAt: new Date().toISOString() };
-  learnings.unshift(item);
-  res.status(201).json({ status: 'success', data: item, item });
+// ========================================
+// LEARNING JOURNEY
+// ========================================
+
+// GET LEARNINGS
+router.get('/learnings', async (req, res, next) => {
+  try {
+    const items = await UserLearning.find({
+      user: req.user.id
+    }).sort({ createdAt: -1 });
+
+    res.json({
+      status: 'success',
+      data: items
+    });
+
+  } catch (error) {
+    next(error);
+  }
 });
 
-router.delete('/learnings/:id', (req, res) => {
-  learnings = learnings.filter((l) => l._id !== req.params.id && l.id !== req.params.id);
-  res.json({ status: 'success', message: 'Learning deleted' });
+// ADD LEARNING
+router.post('/learnings', async (req, res, next) => {
+  try {
+    const { title, category, notes, date } = req.body;
+
+    if (!title || !title.trim()) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'Title is required'
+      });
+    }
+
+    const item = await UserLearning.create({
+      user: req.user.id,
+      title: title.trim(),
+      category: category?.trim() || 'General',
+      notes: notes?.trim() || '',
+      date: date || undefined
+    });
+
+    res.status(201).json({
+      status: 'success',
+      data: item
+    });
+
+  } catch (error) {
+    next(error);
+  }
 });
 
-// Time in Nature CRUD (/api/profile/nature-time)
-router.get('/nature-time', (req, res) => {
-  res.json({ status: 'success', data: natureTimes, entries: natureTimes });
+// DELETE LEARNING
+router.delete('/learnings/:id', async (req, res, next) => {
+  try {
+    const deleted = await UserLearning.findOneAndDelete({
+      _id: req.params.id,
+      user: req.user.id
+    });
+
+    if (!deleted) {
+      return res.status(404).json({
+        status: 'error',
+        message: 'Learning entry not found'
+      });
+    }
+
+    res.json({
+      status: 'success',
+      message: 'Deleted'
+    });
+
+  } catch (error) {
+    next(error);
+  }
 });
 
-router.post('/nature-time', (req, res) => {
-  const activity = req.body.activity || req.body.title || 'Nature Walk';
-  const minutes = Number(req.body.minutes || req.body.duration || 30);
-  const item = { _id: Date.now().toString(), id: Date.now().toString(), activity, minutes, createdAt: new Date().toISOString() };
-  natureTimes.unshift(item);
-  res.status(201).json({ status: 'success', data: item, item });
+// ========================================
+// TIME SPENT IN NATURE
+// ========================================
+
+// GET NATURE TIME
+router.get('/nature-time', async (req, res, next) => {
+  try {
+    const logs = await NatureTimeLog.find({
+      user: req.user.id
+    }).sort({ createdAt: -1 });
+
+    res.json({
+      status: 'success',
+      data: logs
+    });
+
+  } catch (error) {
+    next(error);
+  }
 });
 
-router.delete('/nature-time/:id', (req, res) => {
-  natureTimes = natureTimes.filter((n) => n._id !== req.params.id && n.id !== req.params.id);
-  res.json({ status: 'success', message: 'Nature time entry deleted' });
+// ADD NATURE TIME
+router.post('/nature-time', async (req, res, next) => {
+  try {
+    const { activityType, minutes, date, reflection } = req.body;
+
+    const mins = Number(minutes);
+
+    if (
+      !activityType ||
+      !activityType.trim() ||
+      !Number.isFinite(mins) ||
+      mins < 1
+    ) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'Valid activityType and minutes (>= 1) are required'
+      });
+    }
+
+    const log = await NatureTimeLog.create({
+      user: req.user.id,
+      activityType: activityType.trim(),
+      minutes: mins,
+      date: date || undefined,
+      reflection: reflection?.trim() || ''
+    });
+
+    res.status(201).json({
+      status: 'success',
+      data: log
+    });
+
+  } catch (error) {
+    next(error);
+  }
 });
 
-// Personal Goals CRUD (/api/profile/goals)
-router.get('/goals', (req, res) => {
-  res.json({ status: 'success', data: goals, goals });
+// DELETE NATURE TIME
+router.delete('/nature-time/:id', async (req, res, next) => {
+  try {
+    const deleted = await NatureTimeLog.findOneAndDelete({
+      _id: req.params.id,
+      user: req.user.id
+    });
+
+    if (!deleted) {
+      return res.status(404).json({
+        status: 'error',
+        message: 'Nature time log not found'
+      });
+    }
+
+    res.json({
+      status: 'success',
+      message: 'Deleted'
+    });
+
+  } catch (error) {
+    next(error);
+  }
 });
 
-router.post('/goals', (req, res) => {
-  const title = req.body.title || req.body.text || req.body.goal || 'Green Goal';
-  const item = { _id: Date.now().toString(), id: Date.now().toString(), title, text: title, completed: false, createdAt: new Date().toISOString() };
-  goals.unshift(item);
-  res.status(201).json({ status: 'success', data: item, item });
+// ========================================
+// PERSONAL SUSTAINABILITY GOALS
+// ========================================
+
+// GET GOALS
+router.get('/goals', async (req, res, next) => {
+  try {
+    const goals = await SustainabilityGoal.find({
+      user: req.user.id
+    }).sort({ createdAt: -1 });
+
+    res.json({
+      status: 'success',
+      data: goals
+    });
+
+  } catch (error) {
+    next(error);
+  }
 });
 
-const toggleGoalHandler = (req, res) => {
-  const goal = goals.find((g) => g._id === req.params.id || g.id === req.params.id);
-  if (!goal) return res.status(404).json({ status: 'error', message: 'Goal not found' });
-  goal.completed = req.body.completed !== undefined ? req.body.completed : !goal.completed;
-  res.json({ status: 'success', data: goal, item: goal });
-};
+// ADD GOAL
+router.post('/goals', async (req, res, next) => {
+  try {
+    const { title, target } = req.body;
 
-router.patch('/goals/:id', toggleGoalHandler);
-router.put('/goals/:id', toggleGoalHandler);
+    const targetNum = Number(target);
 
-router.delete('/goals/:id', (req, res) => {
-  goals = goals.filter((g) => g._id !== req.params.id && g.id !== req.params.id);
-  res.json({ status: 'success', message: 'Goal deleted' });
+    if (
+      !title ||
+      !title.trim() ||
+      !Number.isFinite(targetNum) ||
+      targetNum < 1
+    ) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'Valid title and target (>= 1) are required'
+      });
+    }
+
+    const goal = await SustainabilityGoal.create({
+      user: req.user.id,
+      title: title.trim(),
+      target: targetNum
+    });
+
+    res.status(201).json({
+      status: 'success',
+      data: goal
+    });
+
+  } catch (error) {
+    next(error);
+  }
+});
+
+// UPDATE GOAL
+router.patch('/goals/:id', async (req, res, next) => {
+  try {
+    const { current, completed } = req.body;
+
+    const updates = {};
+
+    if (typeof current === 'number' && current >= 0) {
+      updates.current = current;
+    }
+
+    if (typeof completed === 'boolean') {
+      updates.completed = completed;
+    }
+
+    const goal = await SustainabilityGoal.findOneAndUpdate(
+      {
+        _id: req.params.id,
+        user: req.user.id
+      },
+      updates,
+      {
+        new: true,
+        runValidators: true
+      }
+    );
+
+    if (!goal) {
+      return res.status(404).json({
+        status: 'error',
+        message: 'Goal not found'
+      });
+    }
+
+    res.json({
+      status: 'success',
+      data: goal
+    });
+
+  } catch (error) {
+    next(error);
+  }
+});
+
+// DELETE GOAL
+router.delete('/goals/:id', async (req, res, next) => {
+  try {
+    const deleted = await SustainabilityGoal.findOneAndDelete({
+      _id: req.params.id,
+      user: req.user.id
+    });
+
+    if (!deleted) {
+      return res.status(404).json({
+        status: 'error',
+        message: 'Goal not found'
+      });
+    }
+
+    res.json({
+      status: 'success',
+      message: 'Deleted'
+    });
+
+  } catch (error) {
+    next(error);
+  }
 });
 
 module.exports = router;
