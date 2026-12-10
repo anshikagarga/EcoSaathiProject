@@ -1,4 +1,4 @@
-
+﻿
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -154,3 +154,4 @@ const Hero = () => {
 };
 
 export default Hero;
+
