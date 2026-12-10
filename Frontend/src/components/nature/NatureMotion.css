@@ -1,29 +1,99 @@
 ﻿.eco-3d-stage {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: 5;
   overflow: hidden;
-  perspective: 800px;
+  perspective: 900px;
   --mx: 0px;
   --my: 0px;
+  --rx: 0deg;
+  --ry: 0deg;
+}
+
+.eco-main-content section,
+.eco-main-content [class*="card"],
+.eco-main-content [class*="Card"] {
+  position: relative;
+  z-index: 10;
+}
+
+.eco-3d-world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translate3d(var(--mx), var(--my), 0);
+  transition: transform 0.15s ease-out;
+}
+
+.eco-3d-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px dashed rgba(34, 197, 94, 0.28);
+  animation: spin3DRing 18s linear infinite;
+}
+
+.eco-ring-1 {
+  width: 340px;
+  height: 340px;
+  top: 12%;
+  right: 8%;
+}
+
+.eco-ring-2 {
+  width: 260px;
+  height: 260px;
+  bottom: 14%;
+  left: 10%;
+  border-color: rgba(14, 165, 233, 0.28);
+  animation-direction: reverse;
+}
+
+@keyframes spin3DRing {
+  0% { transform: rotateX(55deg) rotateZ(0deg); }
+  100% { transform: rotateX(55deg) rotateZ(360deg); }
+}
+
+.eco-3d-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(28px);
+  animation: pulse3DOrb 6s ease-in-out infinite alternate;
+}
+
+.eco-orb-1 {
+  width: 240px;
+  height: 240px;
+  top: 18%;
+  left: 15%;
+  background: rgba(74, 222, 128, 0.25);
+}
+
+.eco-orb-2 {
+  width: 280px;
+  height: 280px;
+  bottom: 18%;
+  right: 15%;
+  background: rgba(56, 189, 248, 0.22);
+}
+
+@keyframes pulse3DOrb {
+  0% { transform: scale(0.9) translateY(0px); }
+  100% { transform: scale(1.15) translateY(-20px); }
 }
 
 .eco-3d-trees {
   position: absolute;
   inset: 0;
-  transform: translate3d(calc(var(--mx) * 0.8), calc(var(--my) * 0.5), 0);
+  transform: translate3d(calc(var(--mx) * 0.7), calc(var(--my) * 0.4), 0);
   transition: transform 0.15s ease-out;
 }
 
 .eco-tree {
   position: absolute;
   bottom: -15px;
-  width: 260px;
-  height: 360px;
+  width: 240px;
+  height: 330px;
   transform-origin: bottom center;
   animation: swayTree3D 4.5s ease-in-out infinite alternate;
 }
@@ -46,23 +116,23 @@
 .eco-d-2 { margin-left: calc(var(--mx) * 0.9); }
 .eco-d-3 { margin-left: calc(var(--mx) * 1.4); }
 
-/* Home Leaves & Habits Petals Falling */
 .eco-scene-home .eco-drop,
-.eco-scene-petals .eco-drop {
-  opacity: 0.85;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
-  animation: leafFall3D 8s linear infinite;
+.eco-scene-petals .eco-drop,
+.eco-scene-rewards .eco-drop,
+.eco-scene-profile .eco-drop {
+  opacity: 0.8;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+  animation: leafFall3D 8.5s linear infinite;
 }
 
 @keyframes leafFall3D {
   0% { transform: translateY(-40px) translateX(0px) rotate(0deg); opacity: 0; }
-  10% { opacity: 0.9; }
+  10% { opacity: 0.85; }
   50% { transform: translateY(50vh) translateX(45px) rotate(180deg); }
-  90% { opacity: 0.9; }
+  90% { opacity: 0.85; }
   100% { transform: translateY(105vh) translateX(-30px) rotate(360deg); opacity: 0; }
 }
 
-/* Explore Nature Snowfall */
 .eco-scene-snow .eco-drop {
   background: radial-gradient(circle, #e3f2fd 35%, #2196f3 100%);
   border-radius: 50%;
@@ -78,7 +148,6 @@
   100% { transform: translateY(105vh) translateX(-35px); opacity: 0; }
 }
 
-/* Community Rain */
 .eco-scene-rain .eco-drop {
   background: linear-gradient(to bottom, rgba(255,255,255,0.1), #1e88e5);
   border-radius: 4px;
@@ -91,18 +160,4 @@
   15% { opacity: 0.95; }
   85% { opacity: 0.95; }
   100% { transform: translateY(105vh) translateX(-70px) rotate(14deg); opacity: 0; }
-}
-
-/* Rewards & Profile Fireflies */
-.eco-scene-fireflies .eco-drop {
-  background: radial-gradient(circle, #ffee58 20%, #76ff03 80%, transparent 100%);
-  border-radius: 50%;
-  box-shadow: 0 0 16px #ffeb3b;
-  animation: firefly3D 7s ease-in-out infinite;
-}
-
-@keyframes firefly3D {
-  0% { transform: translateY(10vh) translateX(0px) scale(0.7); opacity: 0.2; }
-  50% { transform: translateY(55vh) translateX(50px) scale(1.4); opacity: 1; }
-  100% { transform: translateY(95vh) translateX(-40px) scale(0.8); opacity: 0.2; }
 }

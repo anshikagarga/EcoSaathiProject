@@ -10,15 +10,18 @@ const NatureMotion = () => {
   if (pathname.startsWith('/explore-nature')) scene = 'snow';
   else if (pathname.startsWith('/community')) scene = 'rain';
   else if (pathname.startsWith('/daily-habits')) scene = 'petals';
-  else if (pathname.startsWith('/rewards') || pathname.startsWith('/profile')) scene = 'fireflies';
+  else if (pathname.startsWith('/rewards')) scene = 'rewards';
+  else if (pathname.startsWith('/profile')) scene = 'profile';
 
   useEffect(() => {
     const onMove = (e) => {
       if (!containerRef.current) return;
-      const x = (e.clientX / window.innerWidth - 0.5) * 35;
-      const y = (e.clientY / window.innerHeight - 0.5) * 25;
-      containerRef.current.style.setProperty('--mx', x.toFixed(1) + 'px');
-      containerRef.current.style.setProperty('--my', y.toFixed(1) + 'px');
+      const nx = (e.clientX / window.innerWidth - 0.5);
+      const ny = (e.clientY / window.innerHeight - 0.5);
+      containerRef.current.style.setProperty('--mx', (nx * 45).toFixed(1) + 'px');
+      containerRef.current.style.setProperty('--my', (ny * 35).toFixed(1) + 'px');
+      containerRef.current.style.setProperty('--rx', (-ny * 14).toFixed(1) + 'deg');
+      containerRef.current.style.setProperty('--ry', (nx * 14).toFixed(1) + 'deg');
     };
     window.addEventListener('mousemove', onMove, { passive: true });
     return () => window.removeEventListener('mousemove', onMove);
@@ -29,13 +32,21 @@ const NatureMotion = () => {
     left: ((i * 4.2 + 2) % 96) + '%',
     delay: ((i % 8) * 0.45) + 's',
     dur: scene === 'rain' ? (1.1 + (i % 4) * 0.2) + 's' : (5.5 + (i % 5)) + 's',
-    size: scene === 'rain' ? 24 : scene === 'snow' ? 11 + (i % 4) * 2 : 24 + (i % 3) * 5,
+    size: scene === 'rain' ? 24 : scene === 'snow' ? 11 + (i % 4) * 2 : 22 + (i % 3) * 5,
     depth: (i % 3) + 1
   }));
 
   return (
     <div ref={containerRef} className={'eco-3d-stage eco-scene-' + scene} aria-hidden="true">
-      {/* 3D Swaying Trees on Left & Right */}
+      {/* 3D Interactive Floating Rings & Orbs */}
+      <div className="eco-3d-world">
+        <div className="eco-3d-ring eco-ring-1" />
+        <div className="eco-3d-ring eco-ring-2" />
+        <div className="eco-3d-orb eco-orb-1" />
+        <div className="eco-3d-orb eco-orb-2" />
+      </div>
+
+      {/* 3D Swaying Trees */}
       <div className="eco-3d-trees">
         <svg className="eco-tree eco-tree-left" viewBox="0 0 260 360">
           <path d="M45 360 C50 240, 68 170, 35 90 C80 125, 95 180, 90 360 Z" fill="#1b5e20" opacity="0.32" />
@@ -64,9 +75,13 @@ const NatureMotion = () => {
             animationDuration: p.dur,
           }}
         >
-          {(scene === 'home' || scene === 'petals') && (
+          {(scene === 'home' || scene === 'petals' || scene === 'rewards' || scene === 'profile') && (
             <svg viewBox="0 0 32 32" width="100%" height="100%">
-              <path d="M27 5C16.5 5.2 8.2 11.4 6 22.5c-.2 1.1.7 2 1.8 1.8C19 22.1 25.8 14.8 27 5Z" fill={scene === 'petals' ? '#81c784' : '#2e7d32'} />
+              {scene === 'rewards' ? (
+                <polygon points="16,2 20,12 30,12 22,18 25,28 16,22 7,28 10,18 2,12 12,12" fill="#eab308" />
+              ) : (
+                <path d="M27 5C16.5 5.2 8.2 11.4 6 22.5c-.2 1.1.7 2 1.8 1.8C19 22.1 25.8 14.8 27 5Z" fill={scene === 'profile' ? '#0ea5e9' : '#2e7d32'} />
+              )}
             </svg>
           )}
         </span>
