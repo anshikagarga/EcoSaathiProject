@@ -395,3 +395,14 @@ main:has(.nature-category-card) {
 .eco-main-layout > main > div {
   background-color: transparent !important;
 }
+
+.eco-main-layout * {
+  --bg-override: transparent;
+}
+.eco-main-layout header,
+.eco-main-layout section,
+.eco-main-layout div[class*="hero"],
+.eco-main-layout div[class*="explore"] {
+  background: transparent !important;
+  background-image: none !important;
+}
