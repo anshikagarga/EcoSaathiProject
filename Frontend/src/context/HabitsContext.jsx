@@ -13,8 +13,6 @@ const VALID_HABIT_IDS = new Set([
   'save-electricity',
 ]);
 
-const IMPACT_FIELDS = ['currentStreak', 'longestStreak', 'co2SavedKg', 'waterSavedLiters', 'plasticSavedGrams'];
-
 const getTodayKey = () => {
   const date = new Date();
   const y = date.getFullYear();
@@ -22,12 +20,6 @@ const getTodayKey = () => {
   const d = String(date.getDate()).padStart(2, '0');
   return y + '-' + m + '-' + d;
 };
-
-const isImpactData = (data) => (
-  Boolean(data)
-  && typeof data === 'object'
-  && IMPACT_FIELDS.every((field) => typeof data[field] === 'number' && Number.isFinite(data[field]))
-);
 
 const readHabitStore = () => {
   try {
@@ -49,10 +41,22 @@ const readHabitStore = () => {
 export const HabitsProvider = ({ children }) => {
   const [habitStore, setHabitStore] = useState(readHabitStore);
   const [today, setToday] = useState(getTodayKey);
-  const [impactStats, setImpactStats] = useState(null);
-  const [impactStatus, setImpactStatus] = useState('loading');
+  const [loadedFromBackend, setLoadedFromBackend] = useState(false);
 
   useEffect(() => {
+    fetch('http://localhost:5000/api/habits')
+      .then((res) => res.json())
+      .then((resData) => {
+        if (resData && resData.data && Object.keys(resData.data).length > 0) {
+          setHabitStore((prev) => ({ ...resData.data, ...prev }));
+        }
+      })
+      .catch(() => {})
+      .finally(() => setLoadedFromBackend(true));
+  }, []);
+
+  useEffect(() => {
+    if (!loadedFromBackend) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(habitStore));
     } catch (error) {
@@ -68,48 +72,14 @@ export const HabitsProvider = ({ children }) => {
       body: JSON.stringify({ habitStore, totalCompleted, totalPoints }),
     }).catch(() => {});
 
-    const controller = new AbortController();
-    let ignore = false;
-
     fetch('http://localhost:5000/api/impact/calculate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ habitStore }),
-      signal: controller.signal,
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error('Impact response was not ok');
-        return res.json();
-      })
-      .then((resData) => {
-        if (ignore) return;
-        if (!isImpactData(resData?.data)) throw new Error('Impact response was incomplete');
-        setImpactStats(resData.data);
-        setImpactStatus('ready');
-      })
-      .catch((error) => {
-        if (ignore || error.name === 'AbortError') return;
-        setImpactStats(null);
-        setImpactStatus('unavailable');
-      });
+    }).catch(() => {});
+  }, [habitStore, loadedFromBackend]);
 
-    return () => {
-      ignore = true;
-      controller.abort();
-    };
-  }, [habitStore]);
-
-  useEffect(() => {
-    const updateToday = () => setToday(getTodayKey());
-    window.addEventListener('focus', updateToday);
-    document.addEventListener('visibilitychange', updateToday);
-    return () => {
-      window.removeEventListener('focus', updateToday);
-      document.removeEventListener('visibilitychange', updateToday);
-    };
-  }, []);
-
-  const completedIds = useMemo(() => habitStore[today] || [], [habitStore, today]);
+  const completedIds = habitStore[today] || [];
 
   const toggleHabit = useCallback((habitId) => {
     if (!VALID_HABIT_IDS.has(habitId)) return;
@@ -130,18 +100,8 @@ export const HabitsProvider = ({ children }) => {
   const totalPoints = totalCompleted * POINTS_PER_HABIT;
 
   const value = useMemo(() => ({
-    habitStore,
-    completedIds,
-    today,
-    toggleHabit,
-    resetToday,
-    totalCompleted,
-    totalPoints,
-    pointsPerHabit: POINTS_PER_HABIT,
-    habitCount: VALID_HABIT_IDS.size,
-    impactStats,
-    impactStatus,
-  }), [habitStore, completedIds, today, toggleHabit, resetToday, totalCompleted, totalPoints, impactStats, impactStatus]);
+    habitStore, completedIds, today, toggleHabit, resetToday, totalCompleted, totalPoints, pointsPerHabit: POINTS_PER_HABIT,
+  }), [habitStore, completedIds, today, toggleHabit, resetToday, totalCompleted, totalPoints]);
 
   return <HabitsContext.Provider value={value}>{children}</HabitsContext.Provider>;
 };
