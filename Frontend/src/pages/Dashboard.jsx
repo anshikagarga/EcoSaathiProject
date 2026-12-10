@@ -68,7 +68,7 @@ const Dashboard = () => {
     today,
     totalCompleted,
     totalPoints,
-    habitCount,
+    totalHabits: habitCount,
     impactStats,
     impactStatus,
     toggleHabit,
